@@ -57,13 +57,13 @@
     "id": "DB",
     "ru": "Базы данных и SQL",
     "en": "Databases and SQL",
-    "available": false
+    "available": true
   },
   {
     "id": "NET",
     "ru": "HTTP и сетевые протоколы",
     "en": "HTTP and network protocols",
-    "available": false
+    "available": true
   },
   {
     "id": "LOC",

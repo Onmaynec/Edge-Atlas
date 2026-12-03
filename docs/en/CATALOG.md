@@ -10,3 +10,5 @@ python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
 The Catalog Pages workflow is ready. A repository administrator selects Settings → Pages → Build and deployment → Source: GitHub Actions once. Run the workflow manually or on the next main push. If Pages is not configured, deployment is skipped; the offline archive still works.
 
 [GitHub publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+v0.4.0: version and reference filters, category counts, SQL template and dialect display, filtered JSONL download. The interface remains offline.

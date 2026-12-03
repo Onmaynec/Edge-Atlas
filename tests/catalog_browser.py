@@ -1,4 +1,5 @@
 import argparse
+import json
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -16,7 +17,7 @@ def main():
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.goto((args.catalog/"index.html").resolve().as_uri())
         assert page.locator("#rows .row").count()==24
-        assert page.locator("#total").inner_text().replace("\u00a0","").replace(" ","")=="4779"
+        assert page.locator("#total").inner_text().replace("\u00a0","").replace(" ","")=="9512"
         page.locator("#category").select_option("ENC")
         page.locator("#operation").select_option("encoding.utf8_decode")
         page.locator("#query").fill("EA-ENC-000001")
@@ -38,6 +39,19 @@ def main():
         page.locator("#operation").select_option("media.png_ihdr")
         page.locator("#rows .row").first.click()
         assert "sha256" in page.locator("#detail-meta").inner_text()
+        page.locator("#close").click()
+        page.locator("#reset").click()
+        page.locator("#category").select_option("DB")
+        page.locator("#introduced").select_option("0.4.0")
+        page.locator("#operation").select_option("sql.compare")
+        page.locator("#rows .row").first.click()
+        assert "SELECT" in page.locator("#detail-sql").inner_text()
+        assert "SQLite 3" in page.locator("#detail-meta").inner_text()
+        page.locator("#reference").select_option("sqlite-types")
+        with page.expect_download() as info:
+            page.locator("#export-selection").click()
+        rows=[json.loads(line) for line in Path(info.value.path()).read_text(encoding="utf-8").splitlines()]
+        assert len(rows)==784 and all(c["operation"]=="sql.compare" for c in rows)
         page.locator("#close").click()
         page.locator("#reset").click()
         page.locator("#query").fill("not-a-real-atlas-query")

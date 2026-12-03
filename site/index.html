@@ -23,6 +23,7 @@
       <p id="subtitle">Точные входы, ожидаемые результаты и профили для проверки программ.</p>
       <div class="stats"><div><strong id="total">—</strong><span id="total-label">проверенных записей</span></div><div><strong id="category-count">—</strong><span id="category-label">категорий</span></div><div><strong id="operation-count">—</strong><span id="operation-label">операций</span></div></div>
     </section>
+    <details class="coverage"><summary id="coverage-title">Покрытие категорий</summary><div id="coverage"></div></details>
     <section class="workspace" aria-label="Каталог" id="workspace">
       <aside class="filters">
         <h2 id="filter-title">Фильтры</h2>
@@ -30,8 +31,11 @@
         <label for="category" id="category-select-label">Категория</label><select id="category"></select>
         <label for="operation" id="operation-select-label">Операция</label><select id="operation"></select>
         <label for="scope" id="scope-label">Область</label><select id="scope"></select>
+        <label for="introduced" id="introduced-label">Версия записи</label><select id="introduced"></select>
+        <label for="reference" id="reference-label">Источник</label><select id="reference"></select>
         <label for="tag" id="tag-label">Тег</label><select id="tag"></select>
         <button type="button" class="reset" id="reset">Сбросить фильтры</button>
+        <button type="button" class="reset" id="export-selection">Скачать выборку JSONL</button>
         <p class="note" id="filter-note">Политики EdgeAtlas не являются универсальными нормативными требованиями.</p>
       </aside>
       <section class="results">
@@ -43,6 +47,7 @@
     <section id="details" class="details" hidden>
       <div class="results-header"><h2 id="detail-title"></h2><button id="close" type="button">Закрыть</button></div>
       <p id="detail-description"></p>
+      <div id="sql-panel" hidden><h3 id="sql-heading">SQL-шаблон</h3><pre id="detail-sql"></pre></div>
       <div class="detail-grid"><div><h3 id="input-heading">Вход</h3><pre id="detail-input"></pre></div><div><h3 id="expected-heading">Ожидание</h3><pre id="detail-expected"></pre></div></div>
       <div id="detail-meta" class="meta"></div>
       <div class="detail-actions"><button type="button" id="copy">Копировать JSON</button><a id="source" rel="noopener noreferrer">Источник методики</a><span role="status" id="copy-status"></span></div>

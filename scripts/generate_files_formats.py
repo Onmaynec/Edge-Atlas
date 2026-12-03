@@ -329,7 +329,7 @@ def main():
     xml_cases()
     yaml_cases()
     media()
-    old=[c for c in load_cases() if c["schema_version"]!="0.3.0"]
+    old=[c for c in load_cases() if c["schema_version"] in {"0.1.0","0.2.0"}]
     errors=validate_cases(old+cases)
     if errors:
         print("\n".join(errors),file=sys.stderr)

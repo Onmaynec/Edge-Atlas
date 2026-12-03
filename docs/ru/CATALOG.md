@@ -12,3 +12,5 @@ python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
 GitHub Pages: workflow Catalog Pages готов. Владелец репозитория один раз выбирает Settings → Pages → Build and deployment → Source: GitHub Actions. Затем можно запустить workflow вручную или дождаться следующего push в main. При отсутствии настройки публикация пропускается; локальный архив не зависит от Pages.
 
 [Документация GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+v0.4.0: фильтры версии и источника, статистика категорий, отображение SQL-шаблона и диалекта, скачивание отфильтрованных записей JSONL. Интерфейс остаётся автономным.

@@ -1,0 +1,357 @@
+{
+  "dataset_version": "0.4.0",
+  "decimal_observation": {
+    "different_rendered_value": 16,
+    "tested": 30
+  },
+  "environment": {
+    "defusedxml": "0.7.1",
+    "expat": "expat_2.9.0",
+    "machine": "x86_64",
+    "node": "v24.22.3",
+    "node_icu": "78.3",
+    "node_sqlite": "3.54.1",
+    "node_unicode": "17.0",
+    "os": "Linux",
+    "postgresql": "PostgreSQL 19.0 (PGlite 0.6.1) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+    "python": "3.12.16",
+    "python_sqlite": "3.53.1",
+    "python_unicode": "15.0.0",
+    "pyyaml": "6.0.3"
+  },
+  "http_response_observation_summary": {
+    "differs": 44,
+    "tested": 73
+  },
+  "method": "Explicit expectations; native Node operations and separate UTF-32/media implementations on a supported subset. Decimal observations are descriptive, not conformance failures.",
+  "node_comparison": {
+    "by_operation": {
+      "encoding.base64_decode": {
+        "match": 348
+      },
+      "encoding.base64_encode": {
+        "match": 266
+      },
+      "encoding.utf16be_decode": {
+        "match": 101
+      },
+      "encoding.utf16be_encode": {
+        "match": 87
+      },
+      "encoding.utf16le_decode": {
+        "match": 101
+      },
+      "encoding.utf16le_encode": {
+        "match": 87
+      },
+      "encoding.utf32be_decode": {
+        "match": 133
+      },
+      "encoding.utf32be_encode": {
+        "match": 112
+      },
+      "encoding.utf32le_decode": {
+        "match": 133
+      },
+      "encoding.utf32le_encode": {
+        "match": 112
+      },
+      "encoding.utf8_decode": {
+        "match": 360
+      },
+      "encoding.utf8_encode": {
+        "match": 87
+      },
+      "json.decode_string": {
+        "match": 14
+      },
+      "json.valid": {
+        "match": 44
+      },
+      "media.gif_screen": {
+        "match": 83
+      },
+      "media.png_ihdr": {
+        "match": 208
+      },
+      "media.wave_pcm": {
+        "match": 202
+      },
+      "name.display_nfc": {
+        "match": 16
+      },
+      "net.chunked_body": {
+        "match": 89
+      },
+      "net.cookie_pair": {
+        "match": 134
+      },
+      "net.field_name": {
+        "match": 138
+      },
+      "net.ipv4": {
+        "match": 95
+      },
+      "net.ipv6": {
+        "match": 138
+      },
+      "net.media_type": {
+        "match": 89
+      },
+      "net.method": {
+        "match": 138
+      },
+      "net.percent_decode": {
+        "match": 431
+      },
+      "net.percent_encode": {
+        "match": 256
+      },
+      "net.port": {
+        "match": 57
+      },
+      "net.status": {
+        "match": 99
+      },
+      "number.safe_integer": {
+        "match": 88
+      },
+      "sql.affinity": {
+        "match": 61
+      },
+      "sql.aggregate": {
+        "match": 216
+      },
+      "sql.cast_integer": {
+        "match": 69
+      },
+      "sql.check": {
+        "match": 28
+      },
+      "sql.compare": {
+        "match": 784
+      },
+      "sql.foreign_key": {
+        "match": 42
+      },
+      "sql.in_list": {
+        "match": 125
+      },
+      "sql.left_join": {
+        "match": 121
+      },
+      "sql.logic": {
+        "match": 49
+      },
+      "sql.nocase": {
+        "match": 361
+      },
+      "sql.not_null": {
+        "match": 28
+      },
+      "sql.transaction": {
+        "match": 72
+      },
+      "sql.unique": {
+        "match": 121
+      },
+      "unicode.nfc": {
+        "match": 27
+      },
+      "unicode.nfd": {
+        "match": 18
+      },
+      "unicode.nfkc": {
+        "match": 29
+      },
+      "unicode.nfkd": {
+        "match": 14
+      }
+    },
+    "matched": 6411,
+    "mismatched": 0,
+    "not_compared": 3101,
+    "tested": 6411
+  },
+  "postgresql_comparison": {
+    "by_operation": {
+      "sql.aggregate": 216,
+      "sql.compare": 144,
+      "sql.in_list": 64,
+      "sql.left_join": 25
+    },
+    "implementation": "PGlite 0.6.1 (embedded PostgreSQL WASM)",
+    "matched": 449,
+    "mismatched": 0,
+    "tested": 449
+  },
+  "python_reference": {
+    "by_operation": {
+      "csv.rows": 16,
+      "date.gregorian": 436,
+      "date.rfc3339_subset": 34,
+      "encoding.base64_decode": 348,
+      "encoding.base64_encode": 266,
+      "encoding.utf16be_decode": 101,
+      "encoding.utf16be_encode": 87,
+      "encoding.utf16le_decode": 101,
+      "encoding.utf16le_encode": 87,
+      "encoding.utf32be_decode": 133,
+      "encoding.utf32be_encode": 112,
+      "encoding.utf32le_decode": 133,
+      "encoding.utf32le_encode": 112,
+      "encoding.utf8_decode": 360,
+      "encoding.utf8_encode": 87,
+      "fs.portable_component": 394,
+      "fs.portable_relative": 57,
+      "fs.posix_component": 394,
+      "fs.posix_relative": 57,
+      "fs.windows_component": 394,
+      "fs.windows_relative": 60,
+      "geo.coordinates": 29,
+      "geo.postal_ca": 14,
+      "geo.postal_jp": 13,
+      "geo.postal_us": 15,
+      "json.decode_string": 14,
+      "json.unique_keys": 105,
+      "json.valid": 44,
+      "locale.decimal_comma": 32,
+      "locale.decimal_dot": 32,
+      "locale.minor_units_0": 5,
+      "locale.minor_units_2": 12,
+      "locale.minor_units_3": 8,
+      "media.gif_screen": 83,
+      "media.png_ihdr": 208,
+      "media.wave_pcm": 202,
+      "name.display_allowed": 47,
+      "name.display_nfc": 16,
+      "net.chunked_body": 89,
+      "net.cookie_pair": 134,
+      "net.field_name": 138,
+      "net.hostname": 60,
+      "net.http1_request": 62,
+      "net.http1_response": 73,
+      "net.http_uri": 83,
+      "net.ipv4": 95,
+      "net.ipv6": 138,
+      "net.media_type": 89,
+      "net.method": 138,
+      "net.percent_decode": 431,
+      "net.percent_encode": 256,
+      "net.port": 57,
+      "net.status": 99,
+      "number.decimal_add": 30,
+      "number.int64_fits": 88,
+      "number.safe_integer": 88,
+      "number.uint64_fits": 88,
+      "sql.affinity": 61,
+      "sql.aggregate": 216,
+      "sql.cast_integer": 69,
+      "sql.check": 28,
+      "sql.compare": 784,
+      "sql.foreign_key": 42,
+      "sql.in_list": 125,
+      "sql.left_join": 121,
+      "sql.logic": 49,
+      "sql.nocase": 361,
+      "sql.not_null": 28,
+      "sql.transaction": 72,
+      "sql.unique": 121,
+      "unicode.nfc": 27,
+      "unicode.nfd": 18,
+      "unicode.nfkc": 29,
+      "unicode.nfkd": 14,
+      "xml.safe_root": 91,
+      "xml.safe_text": 100,
+      "yaml.safe_mapping": 76,
+      "yaml.safe_scalar": 125,
+      "yaml.safe_sequence": 71
+    },
+    "matched": 9512,
+    "tested": 9512
+  },
+  "sql_cast_observations": [
+    {
+      "input": "1.9",
+      "postgresql": {
+        "sqlstate": "22P02"
+      },
+      "sqlite": "1"
+    },
+    {
+      "input": "-1.9",
+      "postgresql": {
+        "sqlstate": "22P02"
+      },
+      "sqlite": "-1"
+    },
+    {
+      "input": "1e3",
+      "postgresql": {
+        "sqlstate": "22P02"
+      },
+      "sqlite": "1"
+    },
+    {
+      "input": "42tail",
+      "postgresql": {
+        "sqlstate": "22P02"
+      },
+      "sqlite": "42"
+    },
+    {
+      "input": "9223372036854775808",
+      "postgresql": {
+        "sqlstate": "22003"
+      },
+      "sqlite": "9223372036854775807"
+    },
+    {
+      "input": "0001",
+      "postgresql": "1",
+      "sqlite": "1"
+    },
+    {
+      "input": "",
+      "postgresql": {
+        "sqlstate": "22P02"
+      },
+      "sqlite": "0"
+    },
+    {
+      "input": null,
+      "postgresql": null,
+      "sqlite": null
+    }
+  ],
+  "uri_observation_summary": {
+    "tested": 83,
+    "urlsplit_differs": 21,
+    "whatwg_differs": 17
+  },
+  "xml_name_observations": {
+    "reference": "https://www.w3.org/TR/REC-xml/#NT-NameChar",
+    "results": [
+      {
+        "accepted": false,
+        "name": "a\u203fb",
+        "xml_1_0_fifth_edition_name": true
+      },
+      {
+        "accepted": false,
+        "name": "a\u2040b",
+        "xml_1_0_fifth_edition_name": true
+      },
+      {
+        "accepted": false,
+        "name": "a\u200cb",
+        "xml_1_0_fifth_edition_name": true
+      },
+      {
+        "accepted": false,
+        "name": "a\u200db",
+        "xml_1_0_fifth_edition_name": true
+      }
+    ]
+  }
+}

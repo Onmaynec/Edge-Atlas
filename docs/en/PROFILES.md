@@ -24,3 +24,5 @@ The timestamp profile deliberately excludes leap seconds, lowercase t/z and year
 [v0.2.0 profiles](INTERNATIONAL.md).
 
 [v0.3.0 profiles](FILES-FORMATS.md).
+
+[v0.4.0 profiles](DATABASE-PROTOCOLS.md).

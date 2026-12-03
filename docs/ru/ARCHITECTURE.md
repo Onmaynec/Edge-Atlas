@@ -10,3 +10,5 @@ SQLite — производный артефакт, не отдельный ре
 v0.2.0: scripts/generate_international.py воспроизводит второй корпус, edgeatlas/international.py проверяет новые операции, scripts/build_catalog.py собирает автономный каталог и подготовленный пакет GitHub Pages. Схемы обеих версий сохраняются.
 
 В v0.3.0 генератор `scripts/generate_files_formats.py` добавляет новые шарды; `edgeatlas/files_formats.py` реализует профили файлов и форматов. Сохраняются три поколения схем.
+
+v0.4.0: `edgeatlas/database_protocols.py` реализует SQL-шаблоны в SQLite :memory: и лексические сетевые профили; генератор `scripts/generate_database_protocols.py` создаёт новые шарды. Сохраняются четыре поколения схем.

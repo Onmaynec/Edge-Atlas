@@ -1,9 +1,11 @@
 import fs from 'node:fs';
 import process from 'node:process';
+import {sqlitePeer,sqliteVersion,networkPeer} from './protocol-peers.mjs';
 
 const cases = fs.readFileSync(process.argv[2], 'utf8').trimEnd().split('\n').map(line => JSON.parse(line));
 const rows = [];
 const decimalObservations = [];
+const uriObservations = [];
 function utf32(codec,direction,x) {
   const little=codec.endsWith('le');
   if(direction==='encode'){
@@ -56,7 +58,17 @@ function ordered(value){
 for (const c of cases) {
   const x = c.input.value;
   let actual;
-  if (c.operation.startsWith('unicode.')) {
+  if (c.operation.startsWith('sql.')) {
+    actual=sqlitePeer(c.operation,x);
+  } else if (c.operation.startsWith('net.')) {
+    if(c.operation==='net.http_uri'){
+      let accepted;try{const u=new URL(x);accepted=['http:','https:'].includes(u.protocol);}catch{accepted=false;}
+      uriObservations.push({id:c.id,input:x,profile:c.expectations[0].value.value,whatwg:accepted});
+      continue;
+    }
+    actual=networkPeer(c.operation,x);
+    if(actual===undefined)continue;
+  } else if (c.operation.startsWith('unicode.')) {
     actual = x.normalize(c.operation.split('.')[1].toUpperCase());
   } else if (c.operation.startsWith('encoding.')) {
     const [codec, direction] = c.operation.split('.')[1].split('_');
@@ -104,5 +116,5 @@ for (const c of cases) {
 }
 process.stdout.write(JSON.stringify({
   node:process.version, unicode:process.versions.unicode, icu:process.versions.icu,
-  results:rows, decimal_observations:decimalObservations
+  results:rows, decimal_observations:decimalObservations, sqlite:sqliteVersion(), uri_observations:uriObservations
 }));

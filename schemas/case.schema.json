@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://onmaynec.github.io/Edge-Atlas/schemas/case-0.3.0.json",
+  "$id": "https://onmaynec.github.io/Edge-Atlas/schemas/case-0.4.0.json",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -32,7 +32,7 @@
       "minimum": 1
     },
     "schema_version": {
-      "const": "0.3.0"
+      "const": "0.4.0"
     },
     "category": {
       "enum": [
@@ -178,7 +178,7 @@
       "const": "ordinary"
     },
     "introduced_in": {
-      "const": "0.3.0"
+      "const": "0.4.0"
     },
     "byte_facts": {
       "type": "object",
@@ -267,7 +267,10 @@
                 "base64_text",
                 "path_text",
                 "xml_text",
-                "yaml_text"
+                "yaml_text",
+                "uri_text",
+                "http_text",
+                "ip_text"
               ]
             },
             "value": {
@@ -373,7 +376,11 @@
                 "invalid_format",
                 "invalid_xml",
                 "invalid_yaml",
-                "invalid_header"
+                "invalid_header",
+                "constraint",
+                "invalid_percent",
+                "invalid_ip",
+                "invalid_message"
               ]
             }
           }
@@ -422,6 +429,77 @@
                   "integer",
                   "boolean"
                 ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "sql_args"
+            },
+            "value": {
+              "type": "array",
+              "maxItems": 16,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "sql_rows"
+            },
+            "value": {
+              "type": "array",
+              "maxItems": 128,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 16,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  ]
+                }
               }
             }
           }

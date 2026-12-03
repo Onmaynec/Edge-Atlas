@@ -304,5 +304,199 @@
     "scope": "policy",
     "profile": "wave-pcm44-complete",
     "reference": "wave-format"
+  },
+  "sql.compare": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-compare-v1",
+    "reference": "sqlite-types",
+    "dialect": "SQLite 3",
+    "sql": "SELECT ?1 = ?2, ?1 IS ?2, ?1 < ?2"
+  },
+  "sql.nocase": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-nocase-v1",
+    "reference": "sqlite-types",
+    "dialect": "SQLite 3",
+    "sql": "SELECT ?1 = ?2 COLLATE NOCASE, ?1 < ?2 COLLATE NOCASE"
+  },
+  "sql.logic": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-logic-v1",
+    "reference": "sqlite-expr",
+    "dialect": "SQLite 3",
+    "sql": "SELECT ?1 AND ?2, ?1 OR ?2, NOT ?1"
+  },
+  "sql.cast_integer": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-cast-integer-v1",
+    "reference": "sqlite-expr",
+    "dialect": "SQLite 3",
+    "sql": "SELECT CAST(CAST(?1 AS INTEGER) AS TEXT)"
+  },
+  "sql.aggregate": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-aggregate-v1",
+    "reference": "sqlite-agg",
+    "dialect": "SQLite 3",
+    "sql": "WITH t(v) AS (VALUES (?1), (?2), (?3)) SELECT count(*), count(v), sum(v), min(v), max(v) FROM t"
+  },
+  "sql.unique": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-unique-v1",
+    "reference": "sqlite-constraints",
+    "dialect": "SQLite 3",
+    "sql": "CREATE TABLE t(v UNIQUE); INSERT INTO t VALUES (?); INSERT INTO t VALUES (?); SELECT count(*) FROM t"
+  },
+  "sql.not_null": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-not-null-v1",
+    "reference": "sqlite-constraints",
+    "dialect": "SQLite 3",
+    "sql": "CREATE TABLE t(v NOT NULL); INSERT INTO t VALUES (?); SELECT count(*) FROM t"
+  },
+  "sql.check": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-check-v1",
+    "reference": "sqlite-constraints",
+    "dialect": "SQLite 3",
+    "sql": "CREATE TABLE t(v CHECK(v >= 0)); INSERT INTO t VALUES (?); SELECT count(*) FROM t"
+  },
+  "sql.foreign_key": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-foreign-key-v1",
+    "reference": "sqlite-fk",
+    "dialect": "SQLite 3",
+    "sql": "PRAGMA foreign_keys=ON; CREATE TABLE p(id INTEGER PRIMARY KEY); CREATE TABLE c(v REFERENCES p(id)); INSERT INTO p VALUES (?); INSERT INTO c VALUES (?); SELECT count(*) FROM c"
+  },
+  "sql.transaction": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-transaction-v1",
+    "reference": "sqlite-txn",
+    "dialect": "SQLite 3",
+    "sql": "CREATE TABLE t(v); INSERT INTO t VALUES (?); BEGIN; INSERT INTO t VALUES (?); COMMIT or ROLLBACK; SELECT count(*), sum(v) FROM t"
+  },
+  "sql.left_join": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-left-join-v1",
+    "reference": "sqlite-expr",
+    "dialect": "SQLite 3",
+    "sql": "WITH a(v) AS (VALUES (?1)), b(v) AS (VALUES (?2)) SELECT a.v,b.v FROM a LEFT JOIN b ON a.v=b.v"
+  },
+  "sql.in_list": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-in-list-v1",
+    "reference": "sqlite-expr",
+    "dialect": "SQLite 3",
+    "sql": "SELECT ?1 IN (?2,?3), ?1 NOT IN (?2,?3)"
+  },
+  "net.method": {
+    "category": "NET",
+    "scope": "normative",
+    "profile": "method-v1",
+    "reference": "http-semantics"
+  },
+  "net.field_name": {
+    "category": "NET",
+    "scope": "normative",
+    "profile": "field-name-v1",
+    "reference": "http-semantics"
+  },
+  "net.status": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "status-v1",
+    "reference": "http-semantics"
+  },
+  "net.port": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "port-v1",
+    "reference": "net-profiles"
+  },
+  "net.ipv4": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "ipv4-v1",
+    "reference": "uri"
+  },
+  "net.ipv6": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "ipv6-v1",
+    "reference": "ipv6"
+  },
+  "net.percent_encode": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "percent-encode-v1",
+    "reference": "uri"
+  },
+  "net.percent_decode": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "percent-decode-v1",
+    "reference": "uri"
+  },
+  "net.hostname": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "hostname-v1",
+    "reference": "net-profiles"
+  },
+  "net.media_type": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "media-type-v1",
+    "reference": "http-semantics"
+  },
+  "net.cookie_pair": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "cookie-pair-v1",
+    "reference": "cookies"
+  },
+  "net.http1_request": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "http1-request-v1",
+    "reference": "http-framing"
+  },
+  "net.http1_response": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "http1-response-v1",
+    "reference": "http-framing"
+  },
+  "net.http_uri": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "http-uri-v1",
+    "reference": "uri"
+  },
+  "sql.affinity": {
+    "category": "DB",
+    "scope": "policy",
+    "profile": "sqlite-affinity-v1",
+    "reference": "sqlite-types",
+    "dialect": "SQLite 3",
+    "sql": "CREATE TABLE t(v NUMERIC, s TEXT, b BLOB); INSERT INTO t VALUES (?1,?1,?1); SELECT typeof(v),CAST(v AS TEXT),typeof(s),CAST(s AS TEXT),typeof(b),CAST(b AS TEXT) FROM t"
+  },
+  "net.chunked_body": {
+    "category": "NET",
+    "scope": "policy",
+    "profile": "http1-chunked-body-v1",
+    "reference": "http-framing"
   }
 }

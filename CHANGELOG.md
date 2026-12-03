@@ -1,5 +1,22 @@
 # Журнал изменений / Changelog
 
+## 0.4.0 — Database & Protocols
+
+- 9 512 записей, 79 операций, 12 категорий; 4 733 новых случая, все 4 779 прежних сохранены.
+- 2 077 SQL-векторов SQLite: NULL, affinity, сравнения, агрегаты, ограничения, JOIN, транзакции.
+- 1 942 сетевых вектора: HTTP/1.1, chunked, IP, URI, cookie, MIME, percent-encoding.
+- 714 дополнительных примеров чисел, дат и повторных JSON-ключей.
+- Четыре версии схем; типизированные SQL-параметры и строки результатов.
+- Отдельные сравнения Node.js и PGlite; воспроизводимые наблюдения URL, HTTP и CAST.
+- Адаптеры Python/pytest и JavaScript, команды select/run, JSONL-выгрузка и фильтры каталога.
+
+English:
+
+- 9,512 records, 79 operations, all 12 categories; 4,733 additions; all 4,779 earlier records unchanged.
+- 2,077 SQLite and 1,942 HTTP/network vectors; 714 date, numeric and JSON additions.
+- Typed SQL parameters/results, four retained schemas, Node/PGlite comparisons.
+- Python/pytest and JavaScript adapters, select/run commands and filtered offline catalog export.
+
 ## 0.3.0 — Files & Formats
 
 - 4 779 записей, 51 операция, 10 категорий; 2 802 новых случая, все 1 977 прежних сохранены.

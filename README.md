@@ -4,30 +4,32 @@
   <h1>EdgeAtlas</h1>
   <p>Открытые пограничные тестовые случаи для надёжной обработки данных.</p>
 
-  [English](README.en.md) · [Релизы](https://github.com/Onmaynec/Edge-Atlas/releases) · [Документация](docs/ru/) · [Исследование](research/FILES-FORMATS-COMPARISON.ru.md)
+  [English](README.en.md) · [Релизы](https://github.com/Onmaynec/Edge-Atlas/releases) · [Документация](docs/ru/) · [Исследование](research/DATABASE-PROTOCOLS-COMPARISON.ru.md)
 </div>
 
 EdgeAtlas — набор небольших, проверяемых примеров, которые выявляют ошибки на границах данных: необычные символы, потерю числовой точности, неправильные даты, неоднозначности JSON и CSV. Каждый случай содержит точные входные данные, операцию, эталон, профиль применимости и происхождение.
 
-## Корпус v0.3.0
+## Корпус v0.4.0
 
 | Раздел | Случаев |
 |---|---:|
 | Unicode | 88 |
-| Числа | 68 |
-| Даты и время | 74 |
-| JSON, CSV, XML и YAML | 550 |
+| Числа | 294 |
+| Даты и время | 470 |
+| JSON, CSV, XML и YAML | 642 |
 | Файлы и пути | 1 356 |
 | Мультимедиа | 493 |
 | Кодировки | 1 927 |
 | Имена | 63 |
 | Адреса и география | 71 |
 | Локализация | 89 |
-| **Всего** | 4 779 |
+| Базы данных и SQL | 2 077 |
+| HTTP и сети | 1 942 |
+| **Всего** | 9 512 |
 
-51 проверяемая операция, 10 категорий из 12. Все 1 977 прежних записей сохранены без изменения. Новые случаи охватывают UTF-32, имена файлов и пути, ограниченные профили XML/YAML, заголовки PNG/GIF и минимальный WAVE PCM. Новые байтовые значения снабжены длиной и SHA-256. Это не исчерпывающая проверка стандартов.
+79 проверяемых операций, все 12 категорий. Все 4 779 прежних записей сохранены без изменения. Добавлены SQL-сценарии SQLite, HTTP/1.1, URI, IP, cookie и MIME-профили, полный 400-летний цикл високосности, границы целых и повторные JSON-ключи. Сравнения с Node.js и PostgreSQL (PGlite) публикуются отдельно. Это не исчерпывающий тест стандартов.
 
-[Файлы и форматы](docs/ru/FILES-FORMATS.md) · [Новый эксперимент](research/FILES-FORMATS-COMPARISON.ru.md) · [Каталог (локально и GitHub Pages)](docs/ru/CATALOG.md)
+[SQL и протоколы](docs/ru/DATABASE-PROTOCOLS.md) · [Новый эксперимент](research/DATABASE-PROTOCOLS-COMPARISON.ru.md) · [Каталог (локально и GitHub Pages)](docs/ru/CATALOG.md)
 
 ## Использование
 
@@ -58,6 +60,15 @@ WHERE c.category_id = 'UNI' AND t.locale = 'ru'
 ORDER BY c.id;
 ```
 
+## Выборка и запуск
+
+```bash
+python -m edgeatlas select --category DB --output sql-cases.jsonl
+python -m edgeatlas run --operation net.chunked_body
+```
+
+[Адаптеры Python/pytest и JavaScript](docs/ru/INTEGRATION.md). SQL-шаблоны и диалект находятся в taxonomy/operations.json, также поставляемом с релизом.
+
 ## Сборка из исходников
 
 Нужны CPython 3.12 и для сравнительного эксперимента Node.js 24.
@@ -67,15 +78,18 @@ python -m pip install -r requirements.txt
 python scripts/generate_seed.py
 python scripts/generate_international.py
 python scripts/generate_files_formats.py
+python scripts/generate_database_protocols.py
 python -m edgeatlas validate
 python -m edgeatlas build --output dist
 python -m edgeatlas verify --output dist
 python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
 python -m unittest discover -s tests -v
+npm ci --prefix research --ignore-scripts --no-audit --no-fund
+node --test integrations/node.test.mjs
 python research/run_comparison.py --output dist/comparison.json
 ```
 
-Утилиты v0.3 предназначены для запуска из клонированного репозитория. Данные не требуют установки Python-библиотеки.
+Утилиты v0.4 предназначены для запуска из клонированного репозитория. Данные не требуют установки Python-библиотеки.
 
 ## Принципы
 
@@ -89,4 +103,4 @@ python research/run_comparison.py --output dist/comparison.json
 
 ## Лицензия
 
-Оригинальный корпус — [CC0 1.0](LICENSES/CC0-1.0.txt), код и документация — [MIT](LICENSE). В v0.3.0 сторонние корпуса пока не переиздавались. Ссылки на стандарты не означают их лицензирование EdgeAtlas.
+Оригинальный корпус — [CC0 1.0](LICENSES/CC0-1.0.txt), код и документация — [MIT](LICENSE). В v0.4.0 сторонние корпуса пока не переиздавались. Ссылки на стандарты не означают их лицензирование EdgeAtlas.

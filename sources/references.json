@@ -62,5 +62,53 @@
   "wave-format": {
     "url": "https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex",
     "version": "PCM WAVEFORMATEX; restricted fixed-header file"
+  },
+  "sqlite-types": {
+    "url": "https://www.sqlite.org/datatype3.html",
+    "version": "SQLite 3 storage classes and affinity"
+  },
+  "sqlite-expr": {
+    "url": "https://www.sqlite.org/lang_expr.html",
+    "version": "SQLite 3 expression semantics"
+  },
+  "sqlite-constraints": {
+    "url": "https://www.sqlite.org/lang_createtable.html",
+    "version": "SQLite 3 constraints"
+  },
+  "sqlite-txn": {
+    "url": "https://www.sqlite.org/lang_transaction.html",
+    "version": "SQLite 3 transaction semantics"
+  },
+  "sqlite-fk": {
+    "url": "https://www.sqlite.org/foreignkeys.html",
+    "version": "SQLite 3 foreign keys"
+  },
+  "sqlite-agg": {
+    "url": "https://www.sqlite.org/lang_aggfunc.html",
+    "version": "SQLite 3 aggregate functions"
+  },
+  "http-semantics": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "version": "RFC 9110 (2022)"
+  },
+  "http-framing": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
+    "version": "RFC 9112 (2022); strict subset"
+  },
+  "uri": {
+    "url": "https://www.rfc-editor.org/rfc/rfc3986.html",
+    "version": "RFC 3986 (2005)"
+  },
+  "ipv6": {
+    "url": "https://www.rfc-editor.org/rfc/rfc5952.html",
+    "version": "RFC 5952 (2010); hexadecimal form"
+  },
+  "cookies": {
+    "url": "https://www.rfc-editor.org/rfc/rfc6265.html",
+    "version": "RFC 6265 (2011); unquoted cookie pair"
+  },
+  "net-profiles": {
+    "url": "docs/en/DATABASE-PROTOCOLS.md",
+    "version": "0.4.0 restricted profiles"
   }
 }

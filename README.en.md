@@ -4,30 +4,32 @@
   <h1>EdgeAtlas</h1>
   <p>Open edge cases for reliable data processing.</p>
 
-  [Русский](README.md) · [Releases](https://github.com/Onmaynec/Edge-Atlas/releases) · [Documentation](docs/en/) · [Research](research/FILES-FORMATS-COMPARISON.en.md)
+  [Русский](README.md) · [Releases](https://github.com/Onmaynec/Edge-Atlas/releases) · [Documentation](docs/en/) · [Research](research/DATABASE-PROTOCOLS-COMPARISON.en.md)
 </div>
 
 EdgeAtlas is a versioned corpus of small, reproducible edge cases: unusual Unicode text, numeric boundaries, invalid dates, JSON syntax and CSV records. Each case records exact input, operation, expected result, applicability profile and provenance.
 
-## v0.3.0
+## v0.4.0
 
 | Category | Cases |
 |---|---:|
 | Unicode | 88 |
-| Numbers | 68 |
-| Dates and time | 74 |
-| JSON, CSV, XML and YAML | 550 |
+| Numbers | 294 |
+| Dates and time | 470 |
+| JSON, CSV, XML and YAML | 642 |
 | Files and paths | 1,356 |
 | Media | 493 |
 | Encodings | 1,927 |
 | Names | 63 |
 | Addresses and geography | 71 |
 | Localization | 89 |
-| **Total** | 4,779 |
+| Databases and SQL | 2,077 |
+| HTTP and networks | 1,942 |
+| **Total** | 9,512 |
 
-51 operations across 10 of 12 categories. All 1,977 prior records remain unchanged. New cases cover UTF-32, filenames and paths, restricted XML/YAML profiles, PNG/GIF headers and minimal WAVE PCM. New byte values carry lengths and SHA-256 digests. This is not an exhaustive conformance suite.
+79 operations across all 12 categories. All 4,779 earlier records are unchanged. Additions include SQLite, HTTP/1.1, URI, IP, cookie and MIME profiles, a complete 400-year leap cycle, integer boundaries and duplicate JSON keys. Node.js and PostgreSQL (PGlite) comparisons are published separately. This is not an exhaustive standards suite.
 
-[Files and formats](docs/en/FILES-FORMATS.md) · [New experiment](research/FILES-FORMATS-COMPARISON.en.md) · [Local and GitHub Pages catalog](docs/en/CATALOG.md)
+[SQL and protocols](docs/en/DATABASE-PROTOCOLS.md) · [New experiment](research/DATABASE-PROTOCOLS-COMPARISON.en.md) · [Local and GitHub Pages catalog](docs/en/CATALOG.md)
 
 ## Getting the data
 
@@ -45,6 +47,15 @@ for case in cases:
               repr(case["expectations"][0]["value"]["value"]))
 ```
 
+## Filter and run
+
+```bash
+python -m edgeatlas select --category DB --output sql-cases.jsonl
+python -m edgeatlas run --operation net.chunked_body
+```
+
+[Python/pytest and JavaScript adapters](docs/en/INTEGRATION.md). SQL templates and dialects are in taxonomy/operations.json, also distributed with the release.
+
 ## Build and validate
 
 Use CPython 3.12; Node.js 24 is needed for comparative research.
@@ -54,16 +65,19 @@ python -m pip install -r requirements.txt
 python scripts/generate_seed.py
 python scripts/generate_international.py
 python scripts/generate_files_formats.py
+python scripts/generate_database_protocols.py
 python -m edgeatlas validate
 python -m edgeatlas build --output dist
 python -m edgeatlas verify --output dist
 python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
 python -m unittest discover -s tests -v
+npm ci --prefix research --ignore-scripts --no-audit --no-fund
+node --test integrations/node.test.mjs
 python research/run_comparison.py --output dist/comparison.json
 ```
 
-The v0.3 tools run from a repository checkout; the data does not require installing a Python package.
+The v0.4 tools run from a repository checkout; the data does not require installing a Python package.
 
 [Data contract](docs/en/DATA.md) · [Profiles](docs/en/PROFILES.md) · [Quality policy](docs/en/QUALITY.md) · [Roadmap](ROADMAP.en.md) · [Contributing](CONTRIBUTING.en.md)
 
-The original corpus is [CC0 1.0](LICENSES/CC0-1.0.txt); code and documentation are [MIT](LICENSE). No upstream datasets are redistributed in v0.3.0. Referenced standards remain under their respective terms.
+The original corpus is [CC0 1.0](LICENSES/CC0-1.0.txt); code and documentation are [MIT](LICENSE). No upstream datasets are redistributed in v0.4.0. Referenced standards remain under their respective terms.

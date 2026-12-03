@@ -11,3 +11,6 @@
 - [Catalog / Каталог](CATALOG.md)
 
 - [Файлы и форматы](FILES-FORMATS.md)
+
+- [Базы данных и протоколы](DATABASE-PROTOCOLS.md)
+- [Интеграции](INTEGRATION.md)
