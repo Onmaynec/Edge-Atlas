@@ -39,7 +39,7 @@
     "id": "FS",
     "ru": "Файлы и файловые системы",
     "en": "Files and filesystems",
-    "available": false
+    "available": true
   },
   {
     "id": "FMT",
@@ -51,7 +51,7 @@
     "id": "MED",
     "ru": "Мультимедиа",
     "en": "Media",
-    "available": false
+    "available": true
   },
   {
     "id": "DB",

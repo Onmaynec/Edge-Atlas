@@ -24,7 +24,7 @@ def evaluate_international(operation, kind, value):
                 except (ValueError, binascii.Error):
                     return typed("error", "invalid_encoding")
         else:
-            codecs = {"utf8": "utf-8", "utf16le": "utf-16-le", "utf16be": "utf-16-be"}
+            codecs = {"utf8": "utf-8", "utf16le": "utf-16-le", "utf16be": "utf-16-be", "utf32le": "utf-32-le", "utf32be": "utf-32-be"}
             if direction == "encode" and kind == "unicode_text":
                 try:
                     return typed("bytes_hex", value.encode(codecs[codec], "strict").hex())

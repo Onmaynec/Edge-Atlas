@@ -8,3 +8,5 @@ Future versions add licensed sources, provenance packages, binary fixtures with 
 
 
 v0.2.0: scripts/generate_international.py reproduces the international corpus, edgeatlas/international.py evaluates new operations, and scripts/build_catalog.py builds the offline catalog and Pages package. Both record schema generations are retained.
+
+In v0.3.0, `scripts/generate_files_formats.py` adds new shards; `edgeatlas/files_formats.py` evaluates file and format profiles. Three schema generations are retained.

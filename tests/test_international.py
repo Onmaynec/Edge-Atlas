@@ -49,9 +49,9 @@ class InternationalTests(unittest.TestCase):
             path=Path(temp)
             out=path/"catalog"
             archive=path/"catalog.zip"
-            self.assertEqual(build_catalog(out,archive),1977)
+            self.assertEqual(build_catalog(out,archive),4779)
             payload=(out/"catalog-data.js").read_text(encoding="ascii").removeprefix("globalThis.EDGEATLAS_DATA = ").removesuffix(";\n")
             self.assertEqual(json.loads(payload)["cases"],sorted(load_cases(),key=lambda c:c["id"]))
             with zipfile.ZipFile(archive) as z:
                 self.assertEqual(z.testzip(),None)
-                self.assertEqual(set(z.namelist()),{".nojekyll","index.html","style.css","catalog.js","catalog-data.js","logo.svg","schemas/case-0.1.0.json","schemas/case-0.2.0.json"})
+                self.assertEqual(set(z.namelist()),{".nojekyll","index.html","style.css","catalog.js","catalog-data.js","logo.svg","schemas/case-0.1.0.json","schemas/case-0.2.0.json","schemas/case-0.3.0.json"})

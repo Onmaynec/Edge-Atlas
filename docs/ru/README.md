@@ -9,3 +9,5 @@
 
 - [International data / Международные данные](INTERNATIONAL.md)
 - [Catalog / Каталог](CATALOG.md)
+
+- [Файлы и форматы](FILES-FORMATS.md)

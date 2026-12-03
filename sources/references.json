@@ -34,5 +34,33 @@
   "international-profiles": {
     "url": "docs/en/INTERNATIONAL.md",
     "version": "0.2.0"
+  },
+  "files-profiles": {
+    "url": "docs/en/FILES-FORMATS.md",
+    "version": "0.3.0"
+  },
+  "ms-win-filenames": {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+    "version": "Win32 naming conventions; restricted profile"
+  },
+  "xml10": {
+    "url": "https://www.w3.org/TR/REC-xml/",
+    "version": "XML 1.0 Fifth Edition"
+  },
+  "yaml122": {
+    "url": "https://yaml.org/spec/1.2.2/",
+    "version": "YAML 1.2.2; flat string profile"
+  },
+  "png-third": {
+    "url": "https://www.w3.org/TR/png/",
+    "version": "PNG Third Edition; IHDR prefix"
+  },
+  "gif89a": {
+    "url": "https://www.w3.org/Graphics/GIF/spec-gif89a.txt",
+    "version": "GIF89a; screen descriptor prefix"
+  },
+  "wave-format": {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex",
+    "version": "PCM WAVEFORMATEX; restricted fixed-header file"
   }
 }

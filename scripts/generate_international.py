@@ -190,7 +190,7 @@ def main():
                 path.write_text(content,encoding="utf-8",newline="\n")
             elif not path.exists() or path.read_text(encoding="utf-8") != content:
                 raise SystemExit(f"Shard differs: {path}")
-        if set((ROOT/"data"/cat).glob("*.jsonl")) != paths:
+        if set((ROOT/"data"/cat).glob("[0-9][0-9][0-9].jsonl")) != paths:
             raise SystemExit(f"Unexpected shard: {cat}")
     print(f"Verified international: {len(cases)}; {dict(counters)}")
     return 0

@@ -6,7 +6,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = (ROOT / "VERSION").read_text(encoding="ascii").strip()
-SCHEMA_VERSION = "0.2.0"
+SCHEMA_VERSION = "0.3.0"
 
 
 def canonical(value):
@@ -21,6 +21,7 @@ OPERATIONS = read_json(ROOT / "taxonomy" / "operations.json")
 REFERENCES = read_json(ROOT / "sources" / "references.json")
 SCHEMAS = {
     "0.1.0": read_json(ROOT / "schemas" / "case-0.1.0.json"),
+    "0.2.0": read_json(ROOT / "schemas" / "case-0.2.0.json"),
     SCHEMA_VERSION: read_json(ROOT / "schemas" / "case.schema.json"),
 }
 DATASETS = read_json(ROOT / "sources" / "datasets.json")
@@ -44,6 +45,18 @@ def load_cases(root=ROOT):
                 except (ValueError, AttributeError) as error:
                     raise ValueError(f"{path}:{number}: {error}") from error
     return cases
+
+
+def byte_facts(case):
+    values = {"input":case["input"],"expected":case["expectations"][0]["value"]}
+    result = {}
+    for key, value in values.items():
+        if value["kind"] == "bytes_hex":
+            raw = bytes.fromhex(value["value"])
+            if raw.hex() != value["value"]:
+                raise ValueError("noncanonical hex")
+            result[key] = {"length":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+    return result
 
 
 def validate_cases(cases, execute=True):
@@ -70,12 +83,16 @@ def validate_cases(cases, execute=True):
                 raise ValueError("expectation/operation mismatch")
             if case["provenance"]["reference"] != op["reference"] or op["reference"] not in REFERENCES:
                 raise ValueError("missing reference")
+            if case["schema_version"] == "0.3.0":
+                facts = byte_facts(case)
+                if case.get("byte_facts",{}) != facts:
+                    raise ValueError("binary length or SHA-256 mismatch")
             provenance = case["provenance"]
             if provenance["kind"] == "upstream":
                 source = DATASETS.get(provenance["dataset"])
-                if not source or not source.get("approved") or source.get("license") != case["license"]:
+                if not source or source.get("approved") is not True or source.get("license") != case["license"]:
                     raise ValueError("unapproved dataset or incompatible SPDX license")
-                if source.get("sha256") != provenance["source_sha256"] or not source.get("url") or not source.get("version"):
+                if source.get("sha256") != provenance["source_sha256"] or not source.get("url") or not source.get("version") or not source.get("license_url") or not source.get("notice"):
                     raise ValueError("upstream source metadata mismatch")
             if any(not v.strip() for field in ("title", "description") for v in case[field].values()):
                 raise ValueError("empty translation")

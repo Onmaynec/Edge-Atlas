@@ -16,7 +16,7 @@ def main():
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.goto((args.catalog/"index.html").resolve().as_uri())
         assert page.locator("#rows .row").count()==24
-        assert page.locator("#total").inner_text().replace("\u00a0","").replace(" ","")=="1977"
+        assert page.locator("#total").inner_text().replace("\u00a0","").replace(" ","")=="4779"
         page.locator("#category").select_option("ENC")
         page.locator("#operation").select_option("encoding.utf8_decode")
         page.locator("#query").fill("EA-ENC-000001")
@@ -33,6 +33,12 @@ def main():
         assert "Single byte" in page.locator("#detail-title").inner_text()
         page.locator("#close").click()
         assert not page.locator("#details").is_visible()
+        page.locator("#reset").click()
+        page.locator("#category").select_option("MED")
+        page.locator("#operation").select_option("media.png_ihdr")
+        page.locator("#rows .row").first.click()
+        assert "sha256" in page.locator("#detail-meta").inner_text()
+        page.locator("#close").click()
         page.locator("#reset").click()
         page.locator("#query").fill("not-a-real-atlas-query")
         assert page.locator("#rows .row").count()==0

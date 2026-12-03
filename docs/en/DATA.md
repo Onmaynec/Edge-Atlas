@@ -1,4 +1,4 @@
-# Data contract — v0.2.0
+# Data contract — v0.3.0
 
 Canonical source: UTF-8 JSONL in data/<category>/<shard>.jsonl. One record per line; exports are sorted by ID. Published IDs are never reassigned. See [case.schema.json](../../schemas/case.schema.json).
 
@@ -24,3 +24,5 @@ IDs are stable and never reused. Semantic corrections use a new revision or repl
 
 
 Schema 0.2.0 adds types and provenance; prior records retain schema_version 0.1.0 and are validated using the [legacy schema](../../schemas/case-0.1.0.json). The manifest lists record_schema_versions. See [international profiles](INTERNATIONAL.md).
+
+Schema 0.3.0 adds `byte_facts`: for each `bytes_hex` value (`input` or `expected`), its decoded byte length and SHA-256. Validation recomputes these even without executing the reference. Records at 0.2.0 use the [retained schema](../../schemas/case-0.2.0.json). See [file and format profiles](FILES-FORMATS.md).

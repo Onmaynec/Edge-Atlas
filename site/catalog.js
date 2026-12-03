@@ -10,7 +10,7 @@ const state = {lang:'ru',page:0,selected:null};
 const pageSize = 24;
 const categoryById = new Map(data.categories.map(c => [c.id,c]));
 const byId = new Map(data.cases.map(c => [c.id,c]));
-const records = data.cases.map(c => ({case:c,search:[c.id,c.title.ru,c.title.en,c.description.ru,c.description.en,c.operation,c.category,c.expectations[0].profile,c.expectations[0].scope,c.tags.join(' '),JSON.stringify(c.input),JSON.stringify(c.expectations[0].value)].join(' ').toLowerCase()}));
+const records = data.cases.map(c => ({case:c,search:[c.id,c.title.ru,c.title.en,c.description.ru,c.description.en,c.operation,c.category,c.expectations[0].profile,c.expectations[0].scope,c.tags.join(' '),JSON.stringify(c.input),JSON.stringify(c.expectations[0].value),JSON.stringify(c.byte_facts||{})].join(' ').toLowerCase()}));
 const option = (value,label) => {const node=document.createElement('option');node.value=value;node.textContent=label;return node;};
 const t = key => strings[state.lang][key];
 function setOptions(id,items) {
@@ -67,7 +67,7 @@ function showDetails(c,scroll) {
   el('detail-input').textContent=format(c.input);
   el('detail-expected').textContent=format(c.expectations[0].value);
   el('raw').textContent=format(c);
-  el('detail-meta').textContent=[c.operation,c.expectations[0].profile,t(c.expectations[0].scope),c.license,c.provenance.method,c.tags.join(', '),categoryById.get(c.category)[state.lang]].join(' · ');
+  el('detail-meta').textContent=[c.operation,c.expectations[0].profile,t(c.expectations[0].scope),c.license,c.provenance.method,c.tags.join(', '),categoryById.get(c.category)[state.lang],...Object.entries(c.byte_facts||{}).map(([field,fact])=>field+': '+fact.length+' B · sha256 '+fact.sha256)].join(' · ');
   const reference=data.references[c.provenance.reference].url;
   el('source').href=reference.startsWith('https://')?reference:'https://github.com/Onmaynec/Edge-Atlas/blob/v'+data.version+'/'+reference;
   el('copy-status').textContent='';

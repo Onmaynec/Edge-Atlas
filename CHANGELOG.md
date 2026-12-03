@@ -1,5 +1,19 @@
 # Журнал изменений / Changelog
 
+## 0.3.0 — Files & Formats
+
+- 4 779 записей, 51 операция, 10 категорий; 2 802 новых случая, все 1 977 прежних сохранены.
+- UTF-32 LE/BE, POSIX/Windows/portable, XML/YAML, PNG/GIF и WAVE PCM.
+- Длина и SHA-256 новых байтовых значений, сохранение трёх схем, более строгий реестр происхождения.
+- Независимые сравнения UTF-32 и медиапрофилей в Node.js, наблюдения о XML, обновлённый автономный каталог.
+
+English:
+
+- 4,779 cases, 51 operations, 10 categories; 2,802 additions, all 1,977 earlier records unchanged.
+- UTF-32 LE/BE, POSIX/Windows/portable, XML/YAML, PNG/GIF and WAVE PCM.
+- Length and SHA-256 for new byte values, three retained schemas, stricter provenance registry.
+- Separate Node.js comparisons for UTF-32 and media profiles, XML observations and updated offline catalog.
+
 ## 0.2.0 — International Data
 
 ### Русский

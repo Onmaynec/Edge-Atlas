@@ -7,6 +7,10 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
+import pyexpat
+import xml.etree.ElementTree as ET
+import yaml
+import defusedxml
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -31,16 +35,24 @@ def run():
     for row in data["decimal_observations"]:
         row["equal_to_exact_decimal"] = decimal.Decimal(row["binary64_rendered"]) == decimal.Decimal(row["exact"])
     total_match = sum(r["status"]=="match" for r in data["results"])
+    xml_names=[]
+    for name in ('a\u203fb','a\u2040b','a\u200cb','a\u200db'):
+        try:
+            ET.fromstring(f'<{name}/>'); accepted=True
+        except ET.ParseError:
+            accepted=False
+        xml_names.append({'name':name,'xml_1_0_fifth_edition_name':True,'accepted':accepted})
     report = {
         "dataset_version":VERSION,
-        "method":"Explicit expectations; native Node operations on a supported subset. Decimal observations are descriptive, not conformance failures.",
+        "method":"Explicit expectations; native Node operations and separate UTF-32/media implementations on a supported subset. Decimal observations are descriptive, not conformance failures.",
         "environment":{"python":platform.python_version(),"python_unicode":unicodedata.unidata_version,
                        "node":data["node"],"node_unicode":data["unicode"],"node_icu":data["icu"],
-                       "os":platform.system(),"machine":platform.machine()},
+                       "expat":pyexpat.EXPAT_VERSION,"pyyaml":yaml.__version__,"defusedxml":defusedxml.__version__,"os":platform.system(),"machine":platform.machine()},
         "python_reference":{"tested":len(cases),"matched":len(cases),"by_operation":dict(collections.Counter(c["operation"] for c in cases))},
         "node_comparison":{"tested":len(data["results"]),"matched":total_match,"mismatched":len(data["results"])-total_match,
                            "not_compared":len(cases)-len(data["results"]),"by_operation":{k:dict(v) for k,v in by_operation.items()}},
         "decimal_observation":{"tested":len(data["decimal_observations"]),"different_rendered_value":sum(not r["equal_to_exact_decimal"] for r in data["decimal_observations"])},
+        "xml_name_observations":{"reference":"https://www.w3.org/TR/REC-xml/#NT-NameChar","results":xml_names},
         "node_results":data["results"],"decimal_results":data["decimal_observations"]
     }
     return report

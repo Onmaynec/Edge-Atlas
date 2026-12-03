@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://onmaynec.github.io/Edge-Atlas/schemas/case-0.2.0.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "revision",
+    "schema_version",
+    "category",
+    "subcategory",
+    "tags",
+    "title",
+    "description",
+    "input",
+    "operation",
+    "expectations",
+    "provenance",
+    "license",
+    "verification",
+    "status",
+    "risk",
+    "introduced_in"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EA-(UNI|NUM|TIM|NAM|GEO|ENC|FS|FMT|MED|DB|NET|LOC)-[0-9]{6}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "category": {
+      "enum": [
+        "UNI",
+        "NUM",
+        "TIM",
+        "NAM",
+        "GEO",
+        "ENC",
+        "FS",
+        "FMT",
+        "MED",
+        "DB",
+        "NET",
+        "LOC"
+      ]
+    },
+    "subcategory": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]+$"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]*$"
+      }
+    },
+    "title": {
+      "$ref": "#/$defs/localized"
+    },
+    "description": {
+      "$ref": "#/$defs/localized"
+    },
+    "input": {
+      "$ref": "#/$defs/value"
+    },
+    "operation": {
+      "type": "string",
+      "pattern": "^[a-z]+[.][a-z0-9_]+$"
+    },
+    "expectations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "$ref": "#/$defs/expectation"
+      }
+    },
+    "provenance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "method",
+            "reference"
+          ],
+          "properties": {
+            "kind": {
+              "const": "original"
+            },
+            "method": {
+              "enum": [
+                "authored-fixture",
+                "derived-fixture"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "method",
+            "reference",
+            "dataset",
+            "locator",
+            "source_sha256"
+          ],
+          "properties": {
+            "kind": {
+              "const": "upstream"
+            },
+            "method": {
+              "const": "licensed-import"
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dataset": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]*$"
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      ]
+    },
+    "license": {
+      "const": "CC0-1.0"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "method",
+        "runtime"
+      ],
+      "properties": {
+        "status": {
+          "const": "verified"
+        },
+        "method": {
+          "const": "explicit-expected-reference-check"
+        },
+        "runtime": {
+          "const": "CPython 3.12 / Unicode 15.0.0"
+        }
+      }
+    },
+    "status": {
+      "const": "active"
+    },
+    "risk": {
+      "const": "ordinary"
+    },
+    "introduced_in": {
+      "const": "0.2.0"
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "required": [
+        "ru",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "unicode_text",
+                "text",
+                "integer",
+                "decimal",
+                "date",
+                "timestamp",
+                "json_text",
+                "csv_text",
+                "base64_text"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "maxLength": 4096
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "boolean"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "decimal_pair"
+            },
+            "value": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "rows"
+            },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "maxItems": 128
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "bytes_hex"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{2})*(?![\\s\\S])",
+              "maxLength": 8192
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "error"
+            },
+            "value": {
+              "enum": [
+                "invalid_encoding",
+                "invalid_format"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expectation": {
+      "type": "object",
+      "required": [
+        "scope",
+        "profile",
+        "assertion",
+        "value",
+        "reference"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "normative",
+            "policy"
+          ]
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assertion": {
+          "const": "equals"
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

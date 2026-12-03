@@ -16,9 +16,11 @@ Normative expectations refer to a particular operation. A policy denotes an inte
 | json.decode_string | Decoding one valid JSON string |
 | csv.rows | Restricted RFC 4180-style dialect: comma, double quotes, doubled quotes, CRLF records, strings only, no header or type inference |
 
-The timestamp profile deliberately excludes leap seconds, lowercase t/z and year zero; it is not a complete RFC 3339 validator. CSV cases assert parsing of selected valid inputs rather than specifying recovery for malformed CSV. Invalid byte sequences and binary fixtures are deferred.
+The timestamp profile deliberately excludes leap seconds, lowercase t/z and year zero; it is not a complete RFC 3339 validator. CSV cases assert parsing of selected valid inputs rather than specifying recovery for malformed CSV. Invalid byte sequences and binary fixtures are available in v0.2.0 and v0.3.0.
 
 [Reference registry](../../sources/references.json). Unicode 15.0.0 is pinned for the CPython 3.12 reference check. [Official list of Unicode 15.0.0 components](https://www.unicode.org/versions/components-15.0.0.html).
 
 
 [v0.2.0 profiles](INTERNATIONAL.md).
+
+[v0.3.0 profiles](FILES-FORMATS.md).

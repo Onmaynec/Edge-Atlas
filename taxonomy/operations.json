@@ -196,5 +196,113 @@
     "scope": "policy",
     "profile": "minor-units-scale-3",
     "reference": "international-profiles"
+  },
+  "encoding.utf32le_encode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "utf32le-no-bom",
+    "reference": "unicode-utf"
+  },
+  "encoding.utf32be_encode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "utf32be-no-bom",
+    "reference": "unicode-utf"
+  },
+  "encoding.utf32le_decode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "utf32le-strict",
+    "reference": "unicode-utf"
+  },
+  "encoding.utf32be_decode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "utf32be-strict",
+    "reference": "unicode-utf"
+  },
+  "fs.posix_component": {
+    "category": "FS",
+    "scope": "policy",
+    "profile": "posix-utf8-255-component",
+    "reference": "files-profiles"
+  },
+  "fs.windows_component": {
+    "category": "FS",
+    "scope": "policy",
+    "profile": "win32-conservative-component",
+    "reference": "ms-win-filenames"
+  },
+  "fs.portable_component": {
+    "category": "FS",
+    "scope": "policy",
+    "profile": "portable-ascii-component",
+    "reference": "files-profiles"
+  },
+  "fs.posix_relative": {
+    "category": "FS",
+    "scope": "policy",
+    "profile": "posix-relative-strict",
+    "reference": "files-profiles"
+  },
+  "fs.windows_relative": {
+    "category": "FS",
+    "scope": "policy",
+    "profile": "win32-relative-strict",
+    "reference": "ms-win-filenames"
+  },
+  "fs.portable_relative": {
+    "category": "FS",
+    "scope": "policy",
+    "profile": "portable-relative-strict",
+    "reference": "files-profiles"
+  },
+  "xml.safe_root": {
+    "category": "FMT",
+    "scope": "policy",
+    "profile": "xml-no-dtd-expanded-root",
+    "reference": "xml10"
+  },
+  "xml.safe_text": {
+    "category": "FMT",
+    "scope": "policy",
+    "profile": "xml-no-dtd-text-content",
+    "reference": "xml10"
+  },
+  "yaml.safe_sequence": {
+    "category": "FMT",
+    "scope": "policy",
+    "profile": "yaml-flat-string-sequence",
+    "reference": "yaml122"
+  },
+  "yaml.safe_mapping": {
+    "category": "FMT",
+    "scope": "policy",
+    "profile": "yaml-flat-string-mapping",
+    "reference": "yaml122"
+  },
+  "yaml.safe_scalar": {
+    "category": "FMT",
+    "scope": "policy",
+    "profile": "yaml-single-string-scalar",
+    "reference": "yaml122"
+  },
+  "media.png_ihdr": {
+    "category": "MED",
+    "scope": "policy",
+    "profile": "png-ihdr-prefix",
+    "reference": "png-third"
+  },
+  "media.gif_screen": {
+    "category": "MED",
+    "scope": "policy",
+    "profile": "gif-logical-screen-prefix",
+    "reference": "gif89a"
+  },
+  "media.wave_pcm": {
+    "category": "MED",
+    "scope": "policy",
+    "profile": "wave-pcm44-complete",
+    "reference": "wave-format"
   }
 }
