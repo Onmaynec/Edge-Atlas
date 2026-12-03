@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: edgeatlas-${{ github.ref }}
+  group: edgeatlas-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 
 env:
@@ -56,6 +56,9 @@ jobs:
   release:
     name: Публикация / Publish
     needs: quality
+    concurrency:
+      group: edgeatlas-release
+      cancel-in-progress: false
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -90,6 +93,11 @@ jobs:
           version="$(tr -d '\r\n' < VERSION)"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           tag="v$version"
+          current="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "Main changed during validation; a newer run will handle publication."
+            exit 0
+          fi
           if gh release view "$tag" > /dev/null 2>&1; then
             echo "Release $tag already exists; not replacing assets."
             exit 0
