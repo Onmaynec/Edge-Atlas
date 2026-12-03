@@ -1,0 +1,75 @@
+name: Проверка и выпуск / Quality and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edgeatlas-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  quality:
+    name: QA (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/generate_seed.py
+      - run: python -m edgeatlas validate
+      - run: python -m unittest discover -s tests -v
+      - run: python -m edgeatlas build --output dist --commit ${{ github.sha }}
+      - run: python -m edgeatlas verify --output dist
+      - run: python research/run_comparison.py --output dist/comparison.json
+      - run: python -c "import json; r=json.load(open('dist/comparison.json',encoding='utf-8')); assert r['node_comparison']['mismatched']==0"
+  release:
+    name: Публикация / Publish
+    needs: quality
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m edgeatlas build --output dist --commit ${{ github.sha }}
+      - run: python -m edgeatlas verify --output dist
+      - name: Publish immutable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(tr -d '\r\n' < VERSION)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release $tag already exists; not replacing assets."
+            exit 0
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title "EdgeAtlas $tag — Foundation" --notes-file CHANGELOG.md \
+            dist/edgeatlas.json dist/edgeatlas.jsonl dist/edgeatlas.csv dist/edgeatlas.sqlite dist/edgeatlas.parquet \
+            dist/manifest.json dist/SHA256SUMS dist/LICENSE-CC0.txt

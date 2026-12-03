@@ -1,0 +1,16 @@
+{
+  "unicode.nfc":{"category":"UNI","scope":"normative","profile":"unicode-15.0.0","reference":"unicode-uax15"},
+  "unicode.nfd":{"category":"UNI","scope":"normative","profile":"unicode-15.0.0","reference":"unicode-uax15"},
+  "unicode.nfkc":{"category":"UNI","scope":"normative","profile":"unicode-15.0.0","reference":"unicode-uax15"},
+  "unicode.nfkd":{"category":"UNI","scope":"normative","profile":"unicode-15.0.0","reference":"unicode-uax15"},
+  "number.int64_fits":{"category":"NUM","scope":"policy","profile":"signed-int64","reference":"edgeatlas-profiles"},
+  "number.uint64_fits":{"category":"NUM","scope":"policy","profile":"unsigned-int64","reference":"edgeatlas-profiles"},
+  "number.safe_integer":{"category":"NUM","scope":"policy","profile":"binary64-safe-integer-range","reference":"rfc8259"},
+  "number.decimal_add":{"category":"NUM","scope":"policy","profile":"exact-decimal-add","reference":"edgeatlas-profiles"},
+  "date.gregorian":{"category":"TIM","scope":"policy","profile":"gregorian-yyyy-mm-dd","reference":"edgeatlas-profiles"},
+  "date.rfc3339_subset":{"category":"TIM","scope":"policy","profile":"rfc3339-upper-no-leap","reference":"rfc3339"},
+  "json.valid":{"category":"FMT","scope":"normative","profile":"rfc8259-json-text","reference":"rfc8259"},
+  "json.unique_keys":{"category":"FMT","scope":"policy","profile":"json-unique-object-names","reference":"rfc8259"},
+  "json.decode_string":{"category":"FMT","scope":"normative","profile":"rfc8259-json-string","reference":"rfc8259"},
+  "csv.rows":{"category":"FMT","scope":"policy","profile":"rfc4180-style-csv","reference":"rfc4180"}
+}

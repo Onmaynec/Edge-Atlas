@@ -1,0 +1,61 @@
+import argparse
+import collections
+import decimal
+import json
+import platform
+import subprocess
+import sys
+import tempfile
+import unicodedata
+from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
+from edgeatlas.model import ROOT, VERSION, canonical, load_cases, validate_cases
+from edgeatlas.reference import evaluate
+
+
+def run():
+    cases = sorted(load_cases(), key=lambda c:c["id"])
+    errors = validate_cases(cases)
+    if errors:
+        raise ValueError("\n".join(errors))
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp)/"cases.jsonl"
+        path.write_text("".join(canonical(c)+"\n" for c in cases),encoding="utf-8",newline="\n")
+        process = subprocess.run(["node",str(ROOT/"research/compare.mjs"),str(path)],capture_output=True,encoding="utf-8",timeout=30,check=True)
+    data = json.loads(process.stdout)
+    by_operation = collections.defaultdict(collections.Counter)
+    for row in data["results"]:
+        by_operation[row["operation"]][row["status"]] += 1
+    for row in data["decimal_observations"]:
+        row["equal_to_exact_decimal"] = decimal.Decimal(row["binary64_rendered"]) == decimal.Decimal(row["exact"])
+    total_match = sum(r["status"]=="match" for r in data["results"])
+    report = {
+        "dataset_version":VERSION,
+        "method":"Explicit expectations; native Node operations on a supported subset. Decimal observations are descriptive, not conformance failures.",
+        "environment":{"python":platform.python_version(),"python_unicode":unicodedata.unidata_version,
+                       "node":data["node"],"node_unicode":data["unicode"],"node_icu":data["icu"],
+                       "os":platform.system(),"machine":platform.machine()},
+        "python_reference":{"tested":len(cases),"matched":len(cases),"by_operation":dict(collections.Counter(c["operation"] for c in cases))},
+        "node_comparison":{"tested":len(data["results"]),"matched":total_match,"mismatched":len(data["results"])-total_match,
+                           "not_compared":len(cases)-len(data["results"]),"by_operation":{k:dict(v) for k,v in by_operation.items()}},
+        "decimal_observation":{"tested":len(data["decimal_observations"]),"different_rendered_value":sum(not r["equal_to_exact_decimal"] for r in data["decimal_observations"])},
+        "node_results":data["results"],"decimal_results":data["decimal_observations"]
+    }
+    return report
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--output",type=Path,default=Path("dist/comparison.json"))
+    args=parser.parse_args()
+    report=run()
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(report,ensure_ascii=True,indent=2,sort_keys=True)+"\n",encoding="utf-8",newline="\n")
+    print(json.dumps({k:v for k,v in report.items() if k not in ("node_results","decimal_results")},indent=2))
+    return 0
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

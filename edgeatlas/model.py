@@ -1,0 +1,85 @@
+import hashlib
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = "0.1.0"
+
+
+def canonical(value):
+    return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+OPERATIONS = read_json(ROOT / "taxonomy" / "operations.json")
+REFERENCES = read_json(ROOT / "sources" / "references.json")
+SCHEMA = read_json(ROOT / "schemas" / "case.schema.json")
+
+
+def fingerprint(case):
+    value = {"input": case["input"], "operation": case["operation"], "expectations": case["expectations"]}
+    return hashlib.sha256(canonical(value).encode("ascii")).hexdigest()
+
+
+def load_cases(root=ROOT):
+    cases = []
+    for path in sorted((root / "data").glob("*/*.jsonl")):
+        with path.open(encoding="utf-8") as file:
+            for number, line in enumerate(file, 1):
+                try:
+                    case = json.loads(line)
+                    if case.get("category") != path.parent.name:
+                        raise ValueError("category does not match shard")
+                    cases.append(case)
+                except (ValueError, AttributeError) as error:
+                    raise ValueError(f"{path}:{number}: {error}") from error
+    return cases
+
+
+def validate_cases(cases, execute=True):
+    from .reference import evaluate
+    validator = Draft202012Validator(SCHEMA)
+    Draft202012Validator.check_schema(SCHEMA)
+    seen_ids, seen_hashes, seen_contracts = set(), set(), set()
+    errors = []
+    for case in cases:
+        cid = case.get("id", "?") if isinstance(case, dict) else "?"
+        try:
+            validator.validate(case)
+            if cid in seen_ids:
+                raise ValueError("duplicate ID")
+            seen_ids.add(cid)
+            if not cid.startswith(f"EA-{case['category']}-"):
+                raise ValueError("ID/category mismatch")
+            op = OPERATIONS[case["operation"]]
+            expected = case["expectations"][0]
+            if op["category"] != case["category"]:
+                raise ValueError("operation/category mismatch")
+            if any(expected[k] != op[k] for k in ("scope", "profile", "reference")):
+                raise ValueError("expectation/operation mismatch")
+            if case["provenance"]["reference"] != op["reference"] or op["reference"] not in REFERENCES:
+                raise ValueError("missing reference")
+            if any(not v.strip() for field in ("title", "description") for v in case[field].values()):
+                raise ValueError("empty translation")
+            contract = canonical({"input": case["input"], "operation": case["operation"], "profile": expected["profile"]})
+            if contract in seen_contracts:
+                raise ValueError("duplicate or conflicting input/operation/profile")
+            seen_contracts.add(contract)
+            digest = fingerprint(case)
+            if digest in seen_hashes:
+                raise ValueError("duplicate semantic fingerprint")
+            seen_hashes.add(digest)
+            if execute:
+                obtained = evaluate(case)
+                if canonical(obtained) != canonical(expected["value"]):
+                    raise ValueError(f"expected {canonical(expected['value'])}, got {canonical(obtained)}")
+        except Exception as error:
+            errors.append(f"{cid}: {error}")
+    if not cases:
+        errors.append("empty corpus")
+    return errors

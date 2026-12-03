@@ -1,0 +1,23 @@
+name: Новый тестовый случай / New case
+description: Предложить тест с проверяемым ожиданием / Suggest a case
+title: "[Case]: "
+body:
+  - type: input
+    id: operation
+    attributes:
+      label: Операция / Operation
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Вход и ожидаемое поведение / Input and expected behavior
+      description: Не включайте секреты и персональные данные. / Do not include secrets or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Профиль, источники и лицензия / Profile, sources and license
+    validations:
+      required: true

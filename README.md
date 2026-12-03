@@ -1,1 +1,81 @@
-# Edge-Atlas
+<div align="center">
+  <img src="assets/logo.svg" width="92" alt="EdgeAtlas">
+
+  <h1>EdgeAtlas</h1>
+  <p>Открытые пограничные тестовые случаи для надёжной обработки данных.</p>
+
+  [English](README.en.md) · [Релизы](https://github.com/Onmaynec/Edge-Atlas/releases) · [Документация](docs/ru/) · [Исследование](research/FIRST-COMPARISON.ru.md)
+</div>
+
+EdgeAtlas — набор небольших, проверяемых примеров, которые выявляют ошибки на границах данных: необычные символы, потерю числовой точности, неправильные даты, неоднозначности JSON и CSV. Каждый случай содержит точные входные данные, операцию, эталон, профиль применимости и происхождение.
+
+## Корпус v0.1.0
+
+| Раздел | Случаев |
+|---|---:|
+| Unicode | 88 |
+| Числа | 68 |
+| Даты и время | 74 |
+| JSON и CSV | 87 |
+| **Всего** | **317** |
+
+14 проверяемых операций, 4 стартовые категории из 12 запланированных. Все записи оригинальные, с двуязычными названиями и описаниями. Ожидания проверены на CPython 3.12 (Unicode 15.0.0). Это не исчерпывающий тест соответствия стандартам.
+
+## Использование
+
+Готовые файлы распространяются в [GitHub Releases](https://github.com/Onmaynec/Edge-Atlas/releases): JSON, JSONL, CSV, SQLite и Parquet. Сверяйте SHA-256 по манифесту конкретного выпуска. Канонические исходники доступны в [data/](data/).
+
+Например, после скачивания edgeatlas.jsonl:
+
+```python
+import json
+
+with open("edgeatlas.jsonl", encoding="utf-8") as file:
+    cases = [json.loads(line) for line in file]
+
+for case in cases:
+    if case["operation"] == "unicode.nfc":
+        print(case["id"], repr(case["input"]["value"]),
+              repr(case["expectations"][0]["value"]["value"]))
+```
+
+SQL-поиск в edgeatlas.sqlite:
+
+```sql
+SELECT c.id, t.title, e.profile, e.value_json
+FROM cases AS c
+JOIN case_texts AS t ON t.case_id = c.id
+JOIN expectations AS e ON e.case_id = c.id
+WHERE c.category_id = 'UNI' AND t.locale = 'ru'
+ORDER BY c.id;
+```
+
+## Сборка из исходников
+
+Нужны CPython 3.12 и для сравнительного эксперимента Node.js 24.
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/generate_seed.py
+python -m edgeatlas validate
+python -m edgeatlas build --output dist
+python -m edgeatlas verify --output dist
+python -m unittest discover -s tests -v
+python research/run_comparison.py --output dist/comparison.json
+```
+
+Утилиты v0.1 предназначены для запуска из клонированного репозитория. Данные не требуют установки Python-библиотеки.
+
+## Принципы
+
+- Постоянный ID и версия записи, исходный ввод не нормализуется.
+- Нормативные ожидания отделены от выбранных политик и наблюдений.
+- Для целых и десятичных чисел используются строки с явным типом.
+- Проверка схемы, семантики, уникальности, источников и эквивалентности форматов.
+- Эксперименты публикуются с фактическими результатами и версиями инструментов.
+
+[Формат данных](docs/ru/DATA.md) · [Профили](docs/ru/PROFILES.md) · [Методология](docs/ru/QUALITY.md) · [План развития](ROADMAP.md) · [Участие](CONTRIBUTING.md)
+
+## Лицензия
+
+Оригинальный корпус — [CC0 1.0](LICENSES/CC0-1.0.txt), код и документация — [MIT](LICENSE). В v0.1.0 сторонние корпуса не переиздавались. Ссылки на стандарты не означают их лицензирование EdgeAtlas.

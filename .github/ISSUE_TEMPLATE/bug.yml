@@ -1,0 +1,17 @@
+name: Ошибка / Bug
+description: Ошибка данных, экспорта или инструмента / Data, export or tooling issue
+title: "[Bug]: "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия и ID случая / Version and case ID
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Воспроизведение и результат / Reproduction and result
+      description: Среда, безопасные входы, ожидаемое и фактическое поведение
+    validations:
+      required: true
