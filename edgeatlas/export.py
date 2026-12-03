@@ -1,4 +1,5 @@
 import collections
+from contextlib import closing
 import csv
 import hashlib
 import json
@@ -40,7 +41,7 @@ def safe_csv(value):
 def build_sqlite(path, cases, rows):
     if path.exists():
         path.unlink()
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db, db:
         db.execute("PRAGMA foreign_keys=ON")
         db.executescript("""
         CREATE TABLE categories(id TEXT PRIMARY KEY, title_ru TEXT NOT NULL, title_en TEXT NOT NULL, available INTEGER NOT NULL);
@@ -144,7 +145,7 @@ def verify(output):
         raise ValueError("Parquet index projection mismatch")
     check("parquet",[canonical(json.loads(item)) for item in table.column("case_json").to_pylist()])
     uri = (output/"edgeatlas.sqlite").resolve().as_uri()+"?mode=ro"
-    with sqlite3.connect(uri,uri=True) as db:
+    with closing(sqlite3.connect(uri,uri=True)) as db:
         if db.execute("PRAGMA integrity_check").fetchall()!=[("ok",)] or db.execute("PRAGMA foreign_key_check").fetchall():
             raise ValueError("SQLite integrity check failed")
         check("sqlite",[canonical(json.loads(row[0])) for row in db.execute("SELECT case_json FROM cases ORDER BY id")])

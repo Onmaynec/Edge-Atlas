@@ -1,4 +1,5 @@
 import copy
+from contextlib import closing
 import csv
 import json
 import sqlite3
@@ -99,13 +100,23 @@ class ExportTests(unittest.TestCase):
             self.assertEqual(manifest["verified_cases"],317)
             self.assertEqual(len(manifest["files"]),5)
             self.assertEqual(verify(path),317)
-            with sqlite3.connect(path/"edgeatlas.sqlite") as db:
+            with closing(sqlite3.connect(path/"edgeatlas.sqlite")) as db:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM case_texts").fetchone()[0],634)
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM categories").fetchone()[0],12)
             with (path/"edgeatlas.jsonl").open("a",encoding="utf-8") as file:
                 file.write("{}\n")
             with self.assertRaisesRegex(ValueError,"integrity mismatch"):
                 verify(path)
+
+    def test_rebuild_and_remove_sqlite(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)
+            build(path,"first")
+            self.assertEqual(verify(path),317)
+            build(path,"second")
+            self.assertEqual(verify(path),317)
+            (path/"edgeatlas.sqlite").unlink()
+            self.assertFalse((path/"edgeatlas.sqlite").exists())
 
     def test_exact_unicode_and_control_roundtrip(self):
         cases=load_cases()
