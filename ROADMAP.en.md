@@ -9,9 +9,9 @@ Counts are targets for active, distinct verified cases; quality takes precedence
 | v0.3.0 | Files & Formats | 4,779 actual |
 | v0.4.0 | Database & Protocols | 9,512 actual |
 | v0.5.0 | Research Edition | 12,791 actual |
-| v0.6.0 | Developer Integration, Python and JavaScript SDKs | 20,000 |
+| v0.6.0 | Developer Integration, Python and JavaScript SDKs | 21,435 actual |
 | v0.7.0 | Coverage Expansion | 30,000 |
 | v1.0.0 | Stable Data Contract | 50,000+ |
 | v1.x | Scale & Community | 100,000+ |
 
-Next — Developer Integration: versioned Python and JavaScript SDKs, profile/operation selection, test-framework examples, compatibility verification and additional verified cases. External imports require license and provenance approval. Pages requires enabling GitHub Actions as publishing source.
+Next — Coverage Expansion: expand under-covered profiles and contrast operations, strengthen contract diagnostics and peer comparisons, preserve released IDs and SDK compatibility. External imports require license and provenance approval. Pages requires enabling GitHub Actions as publishing source.

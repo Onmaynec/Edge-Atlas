@@ -9,25 +9,25 @@
 
 EdgeAtlas — набор небольших, проверяемых примеров, которые выявляют ошибки на границах данных: необычные символы, потерю числовой точности, неправильные даты, неоднозначности JSON и CSV. Каждый случай содержит точные входные данные, операцию, эталон, профиль применимости и происхождение.
 
-## Корпус v0.5.0
+## Корпус v0.6.0
 
 | Раздел | Случаев |
 |---|---:|
 | Unicode | 997 |
-| Числа | 294 |
+| Числа | 2 542 |
 | Даты и время | 470 |
-| JSON, CSV, XML и YAML | 1 178 |
+| JSON, CSV, XML и YAML | 1 688 |
 | Файлы и пути | 1 356 |
 | Мультимедиа | 493 |
-| Кодировки | 1 927 |
+| Кодировки | 7 120 |
 | Имена | 63 |
-| Адреса и география | 71 |
-| Локализация | 89 |
+| Адреса и география | 343 |
+| Локализация | 510 |
 | Базы данных и SQL | 3 147 |
 | HTTP и сети | 2 706 |
-| **Всего** | 12 791 |
+| **Всего** | 21 435 |
 
-79 проверяемых операций, все 12 категорий. Все 9 512 прежних записей сохранены без изменения; добавлены 3 279 контрастных тестов Unicode, JSON, URI и SQL. Отчёт coverage.json показывает точное покрытие профилей, сравнения и наблюдения. Это не исчерпывающий тест стандартов.
+79 проверяемых операций, все 12 категорий. Все 12 791 прежних записей сохранены без изменения; добавлены 8 644 вектора Base64, кодировок, числовых границ, CSV, валютных минорных единиц и координат. SDK Python и JavaScript доступны как устанавливаемые файлы в GitHub Releases. Покрытие и результаты сравнения публикуются отдельно; это не исчерпывающий тест стандартов.
 
 [SQL и протоколы](docs/ru/DATABASE-PROTOCOLS.md) · [Новый эксперимент](research/RESEARCH-EDITION.ru.md) · [Каталог (локально и GitHub Pages)](docs/ru/CATALOG.md)
 
@@ -67,7 +67,7 @@ python -m edgeatlas select --category DB --output sql-cases.jsonl
 python -m edgeatlas run --operation net.chunked_body
 ```
 
-[Адаптеры Python/pytest и JavaScript](docs/ru/INTEGRATION.md). SQL-шаблоны и диалект находятся в taxonomy/operations.json, также поставляемом с релизом.
+[Установка SDK Python/JavaScript и интеграция с pytest/node:test](docs/ru/INTEGRATION.md). SQL-шаблоны и диалект находятся в taxonomy/operations.json, также поставляемом с релизом.
 
 ## Сборка из исходников
 
@@ -80,9 +80,12 @@ python scripts/generate_international.py
 python scripts/generate_files_formats.py
 python scripts/generate_database_protocols.py
 python scripts/generate_research.py
+python scripts/generate_integration.py
 python -m edgeatlas validate
 python -m edgeatlas build --output dist
 python -m edgeatlas verify --output dist
+python -m pip install setuptools==84.2.1 wheel==0.48.0
+python scripts/check_sdk.py --output dist
 python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
 python -m unittest discover -s tests -v
 npm ci --prefix research --ignore-scripts --no-audit --no-fund
@@ -90,7 +93,7 @@ node --test integrations/node.test.mjs
 python research/run_comparison.py --output dist/comparison.json --coverage-output dist/coverage.json --require-match
 ```
 
-Утилиты v0.5 предназначены для запуска из клонированного репозитория. Данные не требуют установки Python-библиотеки.
+Эталон и сборка запускаются из клона; отдельно устанавливаемый SDK работает с выгрузкой и не требует исходного репозитория.
 
 ## Принципы
 
@@ -104,4 +107,4 @@ python research/run_comparison.py --output dist/comparison.json --coverage-outpu
 
 ## Лицензия
 
-Оригинальный корпус — [CC0 1.0](LICENSES/CC0-1.0.txt), код и документация — [MIT](LICENSE). В v0.5.0 сторонние корпуса пока не переиздавались. Ссылки на стандарты не означают их лицензирование EdgeAtlas.
+Оригинальный корпус — [CC0 1.0](LICENSES/CC0-1.0.txt), код и документация — [MIT](LICENSE). В v0.6.0 сторонние корпуса пока не переиздавались. Ссылки на стандарты не означают их лицензирование EdgeAtlas.

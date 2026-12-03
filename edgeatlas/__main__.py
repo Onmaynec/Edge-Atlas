@@ -22,6 +22,9 @@ def main():
         sub.add_argument("--operation")
         sub.add_argument("--introduced-in")
         sub.add_argument("--scope",choices=("policy","normative"))
+        sub.add_argument("--profile")
+        sub.add_argument("--reference")
+        sub.add_argument("--tag")
         if name=="select":
             sub.add_argument("--output",type=Path)
     args=parser.parse_args()
@@ -40,7 +43,7 @@ def main():
         elif args.command in ("select","run"):
             from .adapters import select_cases
             from .model import canonical
-            cases=select_cases(category=args.category,operation=args.operation,version=args.introduced_in,scope=args.scope)
+            cases=select_cases(category=args.category,operation=args.operation,version=args.introduced_in,scope=args.scope,profile=args.profile,reference=args.reference,tag=args.tag)
             if not cases:
                 raise ValueError("no matching cases")
             if args.command=="run":

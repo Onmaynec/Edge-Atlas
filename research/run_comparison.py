@@ -32,8 +32,8 @@ def run():
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp)/"cases.jsonl"
         path.write_text("".join(canonical(c)+"\n" for c in cases),encoding="utf-8",newline="\n")
-        process = subprocess.run(["node",str(ROOT/"research/compare.mjs"),str(path)],capture_output=True,encoding="utf-8",timeout=30,check=True)
-        pg_process = subprocess.run(["node",str(ROOT/"research/postgres-peer.mjs"),str(path)],capture_output=True,encoding="utf-8",timeout=120,check=True)
+        process = subprocess.run(["node",str(ROOT/"research/compare.mjs"),str(path)],capture_output=True,encoding="utf-8",timeout=90,check=True)
+        pg_process = subprocess.run(["node",str(ROOT/"research/postgres-peer.mjs"),str(path)],capture_output=True,encoding="utf-8",timeout=180,check=True)
     pg = json.loads(pg_process.stdout)
     data = json.loads(process.stdout)
     by_operation = collections.defaultdict(collections.Counter)

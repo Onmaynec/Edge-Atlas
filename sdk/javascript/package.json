@@ -1,0 +1,12 @@
+{
+  "name": "edgeatlas-sdk",
+  "version": "0.6.0",
+  "description": "Local EdgeAtlas corpus reader and test integration",
+  "type": "module",
+  "exports": {".": {"types": "./index.d.ts", "import": "./index.mjs"}},
+  "types": "./index.d.ts",
+  "files": ["index.mjs", "index.d.ts", "LICENSE", "README.md"],
+  "engines": {"node": ">=20"},
+  "license": "MIT",
+  "repository": {"type": "git", "url": "https://github.com/Onmaynec/Edge-Atlas.git"}
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgeatlas-sdk"
+version = "0.6.0"
+description = "Local EdgeAtlas corpus reader and test integration"
+requires-python = ">=3.10"
+license = "MIT"
+readme = "README.md"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Onmaynec/Edge-Atlas"
+
+[tool.setuptools]
+packages = ["edgeatlas_sdk"]

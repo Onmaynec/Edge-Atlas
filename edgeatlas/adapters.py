@@ -3,14 +3,17 @@ import json
 from .model import canonical, load_cases
 
 
-def select_cases(cases=None, *, category=None, operation=None, version=None, scope=None):
+def select_cases(cases=None, *, category=None, operation=None, version=None, scope=None, profile=None, reference=None, tag=None):
     if cases is None:
         cases=load_cases()
     return sorted((c for c in cases if
         (category is None or c["category"]==category) and
         (operation is None or c["operation"]==operation) and
         (version is None or c["introduced_in"]==version) and
-        (scope is None or c["expectations"][0]["scope"]==scope)), key=lambda c:c["id"])
+        (scope is None or c["expectations"][0]["scope"]==scope) and
+        (profile is None or c["expectations"][0]["profile"]==profile) and
+        (reference is None or c["expectations"][0]["reference"]==reference) and
+        (tag is None or tag in c["tags"])), key=lambda c:c["id"])
 
 
 def read_jsonl(path):

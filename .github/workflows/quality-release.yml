@@ -20,7 +20,7 @@ jobs:
   quality:
     name: QA (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
@@ -46,16 +46,19 @@ jobs:
         with:
           node-version: "24"
       - run: python -m pip install -r requirements.txt
+      - run: python -m pip install setuptools==84.2.1 wheel==0.48.0
       - run: python scripts/generate_seed.py
       - run: python scripts/generate_international.py
       - run: python scripts/generate_files_formats.py
       - run: python scripts/generate_database_protocols.py
       - run: python scripts/generate_research.py
+      - run: python scripts/generate_integration.py
       - run: node --test integrations/node.test.mjs
       - run: python -m edgeatlas validate
       - run: python -m unittest discover -s tests -v
       - run: python -m edgeatlas build --output dist --commit ${{ github.sha }}
       - run: python -m edgeatlas verify --output dist
+      - run: python scripts/check_sdk.py --output dist
       - run: python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
       - name: Catalog browser verification
         if: runner.os == 'Linux'
@@ -78,7 +81,7 @@ jobs:
       cancel-in-progress: false
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     permissions:
       contents: write
     steps:
@@ -99,17 +102,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
+      - run: python -m pip install setuptools==84.2.1 wheel==0.48.0
       - run: python -m edgeatlas build --output dist --commit ${{ github.sha }}
       - run: python -m edgeatlas verify --output dist
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "24"
+      - run: python scripts/check_sdk.py --output dist
       - run: python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
       - run: npm ci --prefix research --ignore-scripts --no-audit --no-fund
       - run: python research/run_comparison.py --output dist/comparison.json --coverage-output dist/coverage.json --require-match
       - run: python -c "import json; r=json.load(open('dist/comparison.json',encoding='utf-8')); assert r['node_comparison']['mismatched']==0 and r['postgresql_comparison']['mismatched']==0"
       - run: cp taxonomy/operations.json sources/references.json dist/
-      - run: cd dist && sha256sum edgeatlas-catalog.zip comparison.json coverage.json operations.json references.json > EXTRAS-SHA256SUMS
+      - run: cd dist && sha256sum edgeatlas-catalog.zip comparison.json coverage.json operations.json references.json edgeatlas_sdk-*-py3-none-any.whl edgeatlas-sdk-*.tgz > EXTRAS-SHA256SUMS
       - name: Publish immutable release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -134,4 +139,5 @@ jobs:
           gh release create "$tag" --target "$GITHUB_SHA" --title "$title" --notes-file "$notes" \
             dist/edgeatlas.json dist/edgeatlas.jsonl dist/edgeatlas.csv dist/edgeatlas.sqlite dist/edgeatlas.parquet \
             dist/manifest.json dist/SHA256SUMS dist/LICENSE-CC0.txt \
-            dist/edgeatlas-catalog.zip dist/comparison.json dist/coverage.json dist/operations.json dist/references.json dist/EXTRAS-SHA256SUMS
+            dist/edgeatlas-catalog.zip dist/comparison.json dist/coverage.json dist/operations.json dist/references.json dist/EXTRAS-SHA256SUMS \
+            dist/edgeatlas_sdk-"$version"-py3-none-any.whl dist/edgeatlas-sdk-"$version".tgz

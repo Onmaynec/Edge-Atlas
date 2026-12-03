@@ -1,5 +1,18 @@
 # Журнал изменений / Changelog
 
+## 0.6.0 — Developer Integration
+
+- 21 435 записей, 8 644 новых вектора; все 12 791 прежних неизменны.
+- Независимые SDK Python (wheel) и JavaScript (npm tarball) без сторонних runtime-зависимостей; проверка SHA-256 JSONL, потоковое чтение, выборки по профилям, источникам, тегам, операциям и версиям.
+- Установка обоих пакетов вне клона и проверка совпадения ID; регрессии повреждённого файла, дублей, неподдерживаемой схемы и количества записей.
+- Новые тесты Base64, UTF, целых, CSV, минорных единиц и координат; шесть поколений схем.
+- Расширенные CLI-фильтры и проверка неизменности всего v0.5.0; SDK-артефакты входят в контрольные суммы релиза.
+
+English:
+- 21,435 cases; 8,644 additions and all 12,791 prior cases unchanged.
+- Dependency-free Python wheel and JavaScript npm tarball; verified local JSONL, streaming and profile/reference/tag filters.
+- Isolated package installation, matching IDs, corruption and compatibility checks, expanded boundary corpus and six preserved schemas.
+
 ## 0.5.0 — Research Edition
 
 - 12 791 запись, 3 279 новых контрастных векторов, все 9 512 прежних записей сохранены.

@@ -1,34 +1,41 @@
-# Using selected cases in tests
+# SDK and test integration (0.6.0)
 
-From a repository checkout, with requirements installed:
+Download manifest.json, edgeatlas.jsonl and the corresponding SDK from the same GitHub release. The data is CC0 and the SDK code is MIT. Packages are release assets, not published to PyPI or the npm registry.
+
+## Python (3.10+, 3.12 recommended)
 
 ```bash
-python -m edgeatlas select --category DB --introduced-in 0.4.0 --output sql.jsonl
-python -m edgeatlas run --operation sql.affinity
+python -m pip install edgeatlas_sdk-0.6.0-py3-none-any.whl
 ```
-
-The run command evaluates the built-in reference, not an external application. To test your own implementation, return an exact typed value with kind and value.
 
 ```python
 import pytest
-from edgeatlas.adapters import select_cases, pytest_params, check_case
+from edgeatlas_sdk import Dataset, pytest_params, check_case
 from my_project import evaluate_case
 
-@pytest.mark.parametrize("case", pytest_params(select_cases(operation="sql.compare")))
-def test_sql(case):
+data = Dataset.open("download")
+@pytest.mark.parametrize("case", pytest_params(data.select(operation="encoding.base64_decode")))
+def test_decoder(case):
     check_case(case, evaluate_case)
 ```
 
-Install pytest separately when using this adapter. In Node.js 24:
+pytest is optional and installed separately. iter_cases streams records in file order.
+
+## JavaScript (Node 20+, Node 24 recommended)
+
+```bash
+npm install ./edgeatlas-sdk-0.6.0.tgz
+```
 
 ```javascript
 import test from 'node:test';
-import {readJsonl,selectCases,checkCase} from './integrations/node.mjs';
+import {Dataset,checkCase} from 'edgeatlas-sdk';
 import {evaluateCase} from './my-project.mjs';
 
-for (const c of selectCases(readJsonl('edgeatlas.jsonl'),{operation:'net.percent_decode'})) {
+const data=await Dataset.open('download');
+for await(const c of data.iterCases({operation:'encoding.base64_decode',version:'0.6.0'})){
   test(c.id,()=>checkCase(c,evaluateCase));
 }
 ```
 
-The Node helper accepts synchronous or asynchronous callbacks. Both adapters compare the entire typed result and report the case ID on failure. They do not execute SQL from dataset values or make network requests; application integration is the caller's responsibility. The release includes the operation taxonomy, including SQL templates and dialects.
+TypeScript declarations included. Dataset.open checks the JSONL size and SHA-256 against a trusted local manifest; verify manifest authenticity using the release checksums and do not modify the files after opening. Full iteration checks record count and duplicate IDs, record generation and basic typed-contract shape. select returns results sorted by ID. Filters combine category, operation, version (introduced_in), scope, profile, reference, tag and case_id (Python) / caseId (JS). read_jsonl/readJsonl and iter_jsonl/iterJsonl work without a manifest; integrity is the caller's responsibility. check_case/checkCase compares the complete typed kind/value; JS supports async evaluators. The SDK supports schemas 0.1.0–0.6.0, not full JSON Schema validation or reference execution. No networking or automatic SQL execution. Reference tooling and existing adapters remain available in the checkout. CI tests Python 3.12 and Node 24 across three operating systems.
