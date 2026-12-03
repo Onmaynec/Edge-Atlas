@@ -1,6 +1,6 @@
 {
   "name": "edgeatlas-sdk",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Local EdgeAtlas corpus reader and test integration",
   "type": "module",
   "exports": {".": {"types": "./index.d.ts", "import": "./index.mjs"}},

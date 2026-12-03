@@ -1,4 +1,4 @@
-# Data contract — v0.6.0
+# Data contract — v0.7.0
 
 Canonical source: UTF-8 JSONL in data/<category>/<shard>.jsonl. One record per line; exports are sorted by ID. Published IDs are never reassigned. See [case.schema.json](../../schemas/case.schema.json).
 
@@ -31,4 +31,4 @@ Schema 0.4.0 adds `sql_args` and `sql_rows` (NULL, string, or safe integer; larg
 
 Schema 0.5.0 retains the 0.4.0 fields and identifies the new record generation. All five schemas remain available in the catalog.
 
-Schema 0.6.0 retains the 0.5.0 fields and identifies the new generation; all six schemas remain in the catalog.
+Schema 0.7.0 retains the 0.6.0 fields and identifies the new generation; all seven schemas remain in the catalog.

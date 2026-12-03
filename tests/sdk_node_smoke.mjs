@@ -9,9 +9,10 @@ const [directory,output]=process.argv.slice(2);
 const digest=data=>createHash('sha256').update(data).digest('hex');
 test('installed package matches released corpus',async()=>{
   const dataset=await Dataset.open(directory);
-  assert.equal(VERSION,'0.6.0');assert.equal(dataset.version,'0.6.0');assert.equal(dataset.count,21435);
+  assert.equal(VERSION,'0.7.0');assert.equal(dataset.version,'0.7.0');assert.equal(dataset.count,30068);
   let count=0;for await(const c of dataset.iterCases())count++;
-  assert.equal(count,21435);
+  assert.equal(count,30068);
+  assert.equal((await dataset.select({version:'0.7.0'})).length,8633);
   const rows=await dataset.select({operation:'encoding.base64_decode',version:'0.6.0',tag:'base64-pair'});
   assert.ok(rows.length>0);
   const profile=rows[0].expectations[0].profile;
@@ -40,8 +41,8 @@ test('integrity and compatibility failures',async()=>{
     await assert.rejects(Dataset.open(temp),/integrity/);
     write([raw],2);await assert.rejects((await Dataset.open(temp)).select(),/count/);
     write([raw,raw],2);await assert.rejects((await Dataset.open(temp)).select(),/duplicate case ID/);
-    write([raw],1,'0.7.0');await assert.rejects(Dataset.open(temp),DatasetError);
-    write([{...raw,schema_version:'0.7.0'}]);
+    write([raw],1,'0.8.0');await assert.rejects(Dataset.open(temp),DatasetError);
+    write([{...raw,schema_version:'0.8.0'}]);
     await assert.rejects(async()=>{for await(const c of iterJsonl(corpus)){}},/unsupported/);
   }finally{rmSync(temp,{recursive:true,force:true});}
 });

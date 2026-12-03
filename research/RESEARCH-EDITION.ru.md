@@ -31,3 +31,9 @@ python research/run_comparison.py --output dist/comparison.json --coverage-outpu
 coverage.json группирует данные по operation, profile, scope и reference. Для каждого peer: match, mismatch, observed или not_applicable. reference_only_ids — ID без явного сравнения, включая случаи с наблюдениями. mismatch_ids — только реальные несовпадения с контрактом. Объект environment даёт версии реализаций. Список node_results и postgresql_results в comparison.json хранит точные ID, ожидаемое и фактическое значения. Наблюдения не превращаются в нормативные ошибки; --require-match завершает команду ненулевым кодом только при несовпадениях сравнений. Ошибки выполнения и повреждённые отчёты также не скрываются.
 
 Корпус синтетический, без переиздания сторонних тестов; все записи v0.4.0 защищены контрольным хешем.
+
+## Coverage Expansion (v0.7.0)
+
+Добавлены независимые проверки 14 существующих операций в Node.js: календарь проверяется через UTC Date с явным годом, диапазоны целых — BigInt, координаты — сравнение целой и дробной частей без binary64, локализация — разбор точных строк, почтовые индексы — маски ASCII, отображаемые имена — классы Unicode. Проверяется выбранный профиль, а не физическая доставляемость или подлинность имени. Для этих операций отсутствие хотя бы одного ID в отчёте считается ошибкой.
+
+coverage.json 1.1.0 добавляет by_category и by_introduced_in. Счётчики peer_compared, reference_only, observed и mismatched относятся к уникальным ID; нормативные и policy-счётчики разбивают общее число записей. Отсутствующий счётчик равен нулю. Итог локального эксперимента: [coverage-expansion-summary.json](results/coverage-expansion-summary.json).

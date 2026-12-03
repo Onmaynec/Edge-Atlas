@@ -31,6 +31,10 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(result["reference_only_cases"],2)
         self.assertEqual(result["mismatch_ids"],[])
         self.assertEqual(sum(r["observed"] for r in result["matrix"]),2)
+        self.assertEqual(sum(r["cases"] for r in result["by_category"].values()),3)
+        self.assertEqual(sum(r.get("peer_compared",0) for r in result["by_introduced_in"].values()),1)
+        self.assertEqual(sum(r.get("reference_only",0) for r in result["by_introduced_in"].values()),2)
+        self.assertEqual(sum(r["observed"] for r in result["by_category"].values()),2)
         report["node_results"][0]["status"]="mismatch"
         self.assertEqual(build_coverage(cases,report)["mismatch_ids"],[c["id"]])
         report["node_results"].append(copy.deepcopy(report["node_results"][0]))

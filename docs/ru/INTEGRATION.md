@@ -1,4 +1,4 @@
-# SDK и интеграция с тестами (0.6.0)
+# SDK и интеграция с тестами (0.7.0)
 
 Скачайте из релиза одной версии `manifest.json`, `edgeatlas.jsonl` и нужный SDK. Данные CC0, код SDK MIT. Пакеты не опубликованы в PyPI/npm registry; устанавливаются из файлов GitHub Releases.
 
@@ -7,7 +7,7 @@
 Рекомендуем Python 3.12 (минимум 3.10).
 
 ```bash
-python -m pip install edgeatlas_sdk-0.6.0-py3-none-any.whl
+python -m pip install edgeatlas_sdk-0.7.0-py3-none-any.whl
 ```
 
 ```python
@@ -39,7 +39,7 @@ def test_decoder(case):
 Рекомендуем Node.js 24 (минимум 20; ESM). TypeScript-декларации входят в пакет.
 
 ```bash
-npm install ./edgeatlas-sdk-0.6.0.tgz
+npm install ./edgeatlas-sdk-0.7.0.tgz
 ```
 
 ```javascript
@@ -60,7 +60,7 @@ for await (const c of data.iterCases({operation:'encoding.base64_decode',version
 - Параметры фильтра: category, operation, version (introduced_in), scope, profile, reference, tag и case_id (Python) / caseId (JS); одновременно действуют все заданные фильтры.
 - `iter_jsonl` / `iterJsonl`, `read_jsonl` / `readJsonl`, `select_cases` / `selectCases` работают с локальными данными без manifest; проверка хеша в этом случае лежит на вызывающем коде.
 - `check_case` / `checkCase` сравнивают типизированный объект kind/value целиком. JS поддерживает асинхронный evaluator; Python — синхронный. Пользователь сам задаёт реализацию. SQL или URI из корпуса не исполняются автоматически.
-- Поддерживаются контрактные схемы 0.1.0–0.6.0. SDK проверяет базовую структуру, не полную JSON Schema и не семантику каждой операции; эталонная валидация остаётся в проекте. Сетевых запросов нет. CI проверяет Python 3.12 и Node 24 на трёх ОС.
+- Поддерживаются контрактные схемы 0.1.0–0.7.0. SDK проверяет базовую структуру, не полную JSON Schema и не семантику каждой операции; эталонная валидация остаётся в проекте. Сетевых запросов нет. CI проверяет Python 3.12 и Node 24 на трёх ОС.
 
 Из клона по-прежнему доступны:
 
@@ -71,3 +71,5 @@ python -m edgeatlas run --operation sql.affinity
 ```
 
 Также работают прежние адаптеры `edgeatlas.adapters` и `integrations/node.mjs`.
+
+SDK 0.7 читает выпуски 0.1–0.7 и сохраняет интерфейс 0.6. Для полного корпуса 0.7 требуется SDK 0.7: прежние пакеты намеренно отклоняют незнакомые версии схем. Пример выборки Base64 по версии 0.6 остаётся актуальным.

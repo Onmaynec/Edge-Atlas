@@ -20,3 +20,5 @@ v0.4.0: SHA-256 over all 4,779 earlier records, separate SQLite comparison in No
 From 0.5.0, the coverage index lists exact IDs without peer comparison; observations do not count as passing a comparison. The complete 0.4.0 canonical record digest is checked.
 
 From 0.6.0, CI installs the wheel and tgz outside the checkout and verifies matching case IDs and rejection of corrupted JSONL.
+
+In 0.7.0 the coverage generator derives expected results separately from reference execution; a hash of canonical 0.1–0.6 records guards corpus preservation. coverage.json 1.1.0 adds category and record-generation groups. Every case of the 14 new peer operations is required in the report.

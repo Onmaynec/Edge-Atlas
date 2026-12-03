@@ -6,8 +6,8 @@ import {resolve,join} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import assert from 'node:assert/strict';
 
-export const VERSION='0.6.0';
-export const SUPPORTED_SCHEMAS=Object.freeze(Array.from({length:6},(_,i)=>'0.'+(i+1)+'.0'));
+export const VERSION='0.7.0';
+export const SUPPORTED_SCHEMAS=Object.freeze(Array.from({length:7},(_,i)=>'0.'+(i+1)+'.0'));
 export class DatasetError extends Error {
   constructor(message){super(message);this.name='DatasetError';}
 }

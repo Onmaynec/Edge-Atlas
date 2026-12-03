@@ -17,7 +17,7 @@ def main():
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.goto((args.catalog/"index.html").resolve().as_uri())
         assert page.locator("#rows .row").count()==24
-        assert page.locator("#total").inner_text().replace("\u00a0","").replace(" ","")=="21435"
+        assert page.locator("#total").inner_text().replace("\u00a0","").replace(" ","")=="30068"
         page.locator("#category").select_option("ENC")
         page.locator("#operation").select_option("encoding.utf8_decode")
         page.locator("#query").fill("EA-ENC-000001")
@@ -56,6 +56,10 @@ def main():
         page.locator("#reset").click()
         page.locator("#introduced").select_option("0.6.0")
         page.locator("#operation").select_option("encoding.base64_decode")
+        assert page.locator("#rows .row").count()>0
+        page.locator("#reset").click()
+        page.locator("#introduced").select_option("0.7.0")
+        page.locator("#operation").select_option("date.gregorian")
         assert page.locator("#rows .row").count()>0
         page.locator("#reset").click()
         page.locator("#query").fill("not-a-real-atlas-query")

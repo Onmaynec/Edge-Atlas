@@ -9,25 +9,25 @@
 
 EdgeAtlas is a versioned corpus of small, reproducible edge cases: unusual Unicode text, numeric boundaries, invalid dates, JSON syntax and CSV records. Each case records exact input, operation, expected result, applicability profile and provenance.
 
-## v0.6.0
+## v0.7.0
 
 | Category | Cases |
 |---|---:|
-| Unicode | 997 |
+| Unicode | 1,983 |
 | Numbers | 2,542 |
-| Dates and time | 470 |
-| JSON, CSV, XML and YAML | 1,688 |
-| Files and paths | 1,356 |
-| Media | 493 |
+| Dates and time | 2,398 |
+| JSON, CSV, XML and YAML | 2,208 |
+| Files and paths | 2,292 |
+| Media | 1,447 |
 | Encodings | 7,120 |
-| Names | 63 |
-| Addresses and geography | 343 |
-| Localization | 510 |
+| Names | 1,114 |
+| Addresses and geography | 827 |
+| Localization | 1,608 |
 | Databases and SQL | 3,147 |
-| HTTP and networks | 2,706 |
-| **Total** | 21,435 |
+| HTTP and networks | 3,382 |
+| **Total** | 30,068 |
 
-79 operations across 12 categories. All 12,791 earlier records remain unchanged; 8,644 new vectors cover Base64, codecs, numeric widths, CSV, minor units and geographic coordinates. Installable Python and JavaScript SDKs are distributed in GitHub Releases. Coverage and comparisons are reported separately; the corpus is not an exhaustive standards suite.
+79 operations across 12 categories. All 21,435 prior records remain unchanged; 8,633 vectors extend nine categories. Independent comparisons now cover calendar, integer widths, display names, geographic profiles and localization. Python and JavaScript SDK 0.7 retain the existing API and read earlier releases. Coverage and comparisons are reported separately; the corpus is not an exhaustive standards suite.
 
 [SQL and protocols](docs/en/DATABASE-PROTOCOLS.md) · [New experiment](research/RESEARCH-EDITION.en.md) · [Local and GitHub Pages catalog](docs/en/CATALOG.md)
 
@@ -68,6 +68,7 @@ python scripts/generate_files_formats.py
 python scripts/generate_database_protocols.py
 python scripts/generate_research.py
 python scripts/generate_integration.py
+python scripts/generate_coverage.py
 python -m edgeatlas validate
 python -m edgeatlas build --output dist
 python -m edgeatlas verify --output dist
@@ -84,4 +85,4 @@ The reference implementation and build tools run from a checkout. The separately
 
 [Data contract](docs/en/DATA.md) · [Profiles](docs/en/PROFILES.md) · [Quality policy](docs/en/QUALITY.md) · [Roadmap](ROADMAP.en.md) · [Contributing](CONTRIBUTING.en.md)
 
-The original corpus is [CC0 1.0](LICENSES/CC0-1.0.txt); code and documentation are [MIT](LICENSE). No upstream datasets are redistributed in v0.6.0. Referenced standards remain under their respective terms.
+The original corpus is [CC0 1.0](LICENSES/CC0-1.0.txt); code and documentation are [MIT](LICENSE). No upstream datasets are redistributed in v0.7.0. Referenced standards remain under their respective terms.

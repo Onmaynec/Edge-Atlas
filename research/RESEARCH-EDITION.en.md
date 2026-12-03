@@ -27,3 +27,9 @@ The peer samples overlap: 8,658 distinct cases have explicit peer comparisons; 4
 coverage.json groups by operation, profile, scope and reference with match, mismatch, observed and not_applicable counts. reference_only_ids identifies cases without explicit peer comparison (observations may exist). mismatch_ids lists contract mismatches only. The environment and comparison.json preserve exact implementation versions and case-level actual/expected values. --require-match fails on comparison mismatches, not observational differences. Execution and malformed-report errors are not suppressed.
 
 Synthetic original data only; all v0.4.0 records retain their original canonical digest.
+
+## Coverage Expansion (v0.7.0)
+
+Fourteen additional Node peer operations cover UTC calendar dates, BigInt integer boundaries, exact coordinate comparisons without binary64, localization strings, ASCII postal-code shapes, and Unicode display-name classes. Comparisons apply to the selected contract, not identity or deliverability. Missing IDs for these operations fail the experiment.
+
+coverage.json 1.1.0 adds by_category and by_introduced_in. Counters peer_compared, reference_only, observed and mismatched refer to unique IDs; normative and policy partition the case count. Missing counters mean zero. Local results: [coverage-expansion-summary.json](results/coverage-expansion-summary.json).

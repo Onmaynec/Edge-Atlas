@@ -33,6 +33,8 @@ def build_coverage(cases, report):
             else:
                 outcomes[cid][name] = "observed"
     groups = {}
+    category_counts = collections.defaultdict(collections.Counter)
+    version_counts = collections.defaultdict(collections.Counter)
     uncovered = []
     mismatch_ids = []
     for c in sorted(cases, key=lambda c: c["id"]):
@@ -55,10 +57,16 @@ def build_coverage(cases, report):
             group["observed"] += 1
         if "mismatch" in row.values():
             mismatch_ids.append(cid)
+        for counts in (category_counts[c["category"]],version_counts[c["introduced_in"]]):
+            counts["cases"] += 1
+            counts["peer_compared" if any(v in ("match","mismatch") for v in row.values()) else "reference_only"] += 1
+            counts["observed"] += int("observed" in row.values())
+            counts["mismatched"] += int("mismatch" in row.values())
+            counts[e["scope"]] += 1
         for name in matrices:
             group["matrix"][name][row.get(name,"not_applicable")] += 1
     return {
-        "format_version": "1.0.0",
+        "format_version": "1.1.0",
         "dataset_version": report["dataset_version"],
         "environment": report["environment"],
         "corpus_cases": len(cases),
@@ -67,5 +75,7 @@ def build_coverage(cases, report):
         "reference_only_ids": uncovered,
         "mismatch_ids": mismatch_ids,
         "matrix": [groups[key] for key in sorted(groups)],
+        "by_category": dict(sorted(category_counts.items())),
+        "by_introduced_in": dict(sorted(version_counts.items())),
         "note": "reference_only means no explicit peer comparison; observations may exist. Coverage is not standards completeness."
     }

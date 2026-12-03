@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import process from 'node:process';
+import {coveragePeer} from './coverage-peers.mjs';
 import {sqlitePeer,sqliteVersion,networkPeer} from './protocol-peers.mjs';
 
 const cases = fs.readFileSync(process.argv[2], 'utf8').trimEnd().split('\n').map(line => JSON.parse(line));
@@ -115,7 +116,8 @@ for (const c of cases) {
     decimalObservations.push({id:c.id,input:x,exact:c.expectations[0].value.value,binary64_rendered:String(numberResult)});
     continue;
   } else {
-    continue;
+    actual=coveragePeer(c.operation,x);
+    if(actual===undefined)continue;
   }
   const expected = c.expectations[0].value.value;
   rows.push({id:c.id,operation:c.operation,expected,actual,status:JSON.stringify(ordered(actual))===JSON.stringify(ordered(expected))?'match':'mismatch'});

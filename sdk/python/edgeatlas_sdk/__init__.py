@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator
 
-__version__ = "0.6.0"
-SUPPORTED_SCHEMAS = frozenset(f"0.{i}.0" for i in range(1,7))
+__version__ = "0.7.0"
+SUPPORTED_SCHEMAS = frozenset(f"0.{i}.0" for i in range(1,8))
 
 
 class DatasetError(ValueError):
@@ -138,9 +138,9 @@ class Dataset:
     def open(cls, directory):
         root=Path(directory).resolve()
         manifest=_parse((root/"manifest.json").read_text(encoding="utf-8"))
-        if not isinstance(manifest,dict) or manifest.get("dataset_version") not in SUPPORTED_SCHEMAS:
+        if not isinstance(manifest,dict) or not isinstance(manifest.get("dataset_version"),str) or manifest["dataset_version"] not in SUPPORTED_SCHEMAS:
             raise DatasetError("unsupported dataset version")
-        if manifest.get("schema_version") not in SUPPORTED_SCHEMAS:
+        if not isinstance(manifest.get("schema_version"),str) or manifest["schema_version"] not in SUPPORTED_SCHEMAS:
             raise DatasetError("unsupported manifest schema")
         count=manifest.get("verified_cases")
         if type(count) is not int or count<1 or not isinstance(manifest.get("files"),list):

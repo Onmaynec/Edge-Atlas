@@ -32,10 +32,18 @@ def run():
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp)/"cases.jsonl"
         path.write_text("".join(canonical(c)+"\n" for c in cases),encoding="utf-8",newline="\n")
-        process = subprocess.run(["node",str(ROOT/"research/compare.mjs"),str(path)],capture_output=True,encoding="utf-8",timeout=90,check=True)
-        pg_process = subprocess.run(["node",str(ROOT/"research/postgres-peer.mjs"),str(path)],capture_output=True,encoding="utf-8",timeout=180,check=True)
+        process = subprocess.run(["node",str(ROOT/"research/compare.mjs"),str(path)],capture_output=True,encoding="utf-8",timeout=120,check=True)
+        pg_process = subprocess.run(["node",str(ROOT/"research/postgres-peer.mjs"),str(path)],capture_output=True,encoding="utf-8",timeout=240,check=True)
     pg = json.loads(pg_process.stdout)
     data = json.loads(process.stdout)
+    # Require every case of the expanded peer families to appear in the report.
+    expanded = {"date.gregorian","date.rfc3339_subset","number.int64_fits","number.uint64_fits",
+                "name.display_allowed","geo.coordinates","geo.postal_us","geo.postal_ca","geo.postal_jp",
+                "locale.decimal_dot","locale.decimal_comma","locale.minor_units_0","locale.minor_units_2","locale.minor_units_3"}
+    required = {c["id"] for c in cases if c["operation"] in expanded}
+    missing = required - {r["id"] for r in data["results"]}
+    if missing:
+        raise ValueError(f"Missing expanded peer comparisons: {sorted(missing)[:10]}")
     by_operation = collections.defaultdict(collections.Counter)
     for row in data["results"]:
         by_operation[row["operation"]][row["status"]] += 1
@@ -84,7 +92,7 @@ def run():
         response_observations.append({"id":c["id"],"strict_full_message":c["expectations"][0]["value"]["kind"]=="metadata","stdlib_headers_accepted":accepted})
     report = {
         "dataset_version":VERSION,
-        "method":"Explicit expectations; native Node operations and separate UTF-32/media implementations on a supported subset. Decimal, URL, JSON key and HTTP parser observations are descriptive, not conformance failures.",
+        "method":"Explicit expectations; native Node operations and separate UTF-32/media, calendar, exact decimal and shape implementations on a supported subset. Decimal, URL, JSON key and HTTP parser observations are descriptive, not conformance failures.",
         "environment":{"python":platform.python_version(),"python_unicode":unicodedata.unidata_version,
                        "node":data["node"],"python_sqlite":sqlite3.sqlite_version,"node_sqlite":data["sqlite"],"postgresql":pg["version"],"node_unicode":data["unicode"],"node_icu":data["icu"],
                        "expat":pyexpat.EXPAT_VERSION,"pyyaml":yaml.__version__,"defusedxml":defusedxml.__version__,"os":platform.system(),"machine":platform.machine()},

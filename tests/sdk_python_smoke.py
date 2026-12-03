@@ -17,10 +17,11 @@ class SDKTests(unittest.TestCase):
         self.dataset=Dataset.open(DATA)
 
     def test_actual_release(self):
-        self.assertEqual(__version__,"0.6.0")
-        self.assertEqual(self.dataset.version,"0.6.0")
-        self.assertEqual(self.dataset.count,21435)
-        self.assertEqual(sum(1 for _ in self.dataset.iter_cases()),21435)
+        self.assertEqual(__version__,"0.7.0")
+        self.assertEqual(self.dataset.version,"0.7.0")
+        self.assertEqual(self.dataset.count,30068)
+        self.assertEqual(sum(1 for _ in self.dataset.iter_cases()),30068)
+        self.assertEqual(len(self.dataset.select(version="0.7.0")),8633)
         rows=self.dataset.select(operation="encoding.base64_decode",version="0.6.0",tag="base64-pair")
         self.assertTrue(rows)
         profile=rows[0]["expectations"][0]["profile"]
@@ -58,9 +59,9 @@ class SDKTests(unittest.TestCase):
             with self.assertRaisesRegex(DatasetError,"count"): Dataset.open(path).select()
             write([raw,raw],count=2)
             with self.assertRaisesRegex(DatasetError,"duplicate case ID"): Dataset.open(path).select()
-            write([raw],version="0.7.0")
+            write([raw],version="0.8.0")
             with self.assertRaises(DatasetError):Dataset.open(path)
-            write([{**raw,"schema_version":"0.7.0"}])
+            write([{**raw,"schema_version":"0.8.0"}])
             with self.assertRaisesRegex(DatasetError,"unsupported schema"): list(iter_jsonl(corpus))
 
 

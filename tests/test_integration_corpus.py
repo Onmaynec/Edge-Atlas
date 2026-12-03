@@ -8,7 +8,7 @@ from edgeatlas.adapters import select_cases
 
 class IntegrationCorpusTests(unittest.TestCase):
     def test_v050_unchanged(self):
-        old=sorted((c for c in load_cases() if c["introduced_in"]!="0.6.0"),key=lambda c:c["id"])
+        old=sorted((c for c in load_cases() if c["introduced_in"] in {"0.1.0","0.2.0","0.3.0","0.4.0","0.5.0"}),key=lambda c:c["id"])
         self.assertEqual(len(old),12791)
         self.assertEqual(hashlib.sha256("".join(canonical(c)+"\n" for c in old).encode("ascii")).hexdigest(),
                          (ROOT/"tests/v0.5.0-records.sha256").read_text().strip())
