@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://onmaynec.github.io/Edge-Atlas/schemas/case-0.1.0.json",
+  "$id": "https://onmaynec.github.io/Edge-Atlas/schemas/case-0.2.0.json",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -32,7 +32,7 @@
       "minimum": 1
     },
     "schema_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "category": {
       "enum": [
@@ -85,25 +85,68 @@
       }
     },
     "provenance": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "kind",
-        "method",
-        "reference"
-      ],
-      "properties": {
-        "kind": {
-          "const": "original"
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "method",
+            "reference"
+          ],
+          "properties": {
+            "kind": {
+              "const": "original"
+            },
+            "method": {
+              "enum": [
+                "authored-fixture",
+                "derived-fixture"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         },
-        "method": {
-          "const": "authored-fixture"
-        },
-        "reference": {
-          "type": "string",
-          "minLength": 1
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "method",
+            "reference",
+            "dataset",
+            "locator",
+            "source_sha256"
+          ],
+          "properties": {
+            "kind": {
+              "const": "upstream"
+            },
+            "method": {
+              "const": "licensed-import"
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dataset": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]*$"
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
         }
-      }
+      ]
     },
     "license": {
       "const": "CC0-1.0"
@@ -135,7 +178,7 @@
       "const": "ordinary"
     },
     "introduced_in": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     }
   },
   "$defs": {
@@ -176,7 +219,8 @@
                 "date",
                 "timestamp",
                 "json_text",
-                "csv_text"
+                "csv_text",
+                "base64_text"
               ]
             },
             "value": {
@@ -244,6 +288,43 @@
                 }
               },
               "maxItems": 128
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "bytes_hex"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{2})*(?![\\s\\S])",
+              "maxLength": 8192
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "error"
+            },
+            "value": {
+              "enum": [
+                "invalid_encoding",
+                "invalid_format"
+              ]
             }
           }
         }

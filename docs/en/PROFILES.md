@@ -19,3 +19,6 @@ Normative expectations refer to a particular operation. A policy denotes an inte
 The timestamp profile deliberately excludes leap seconds, lowercase t/z and year zero; it is not a complete RFC 3339 validator. CSV cases assert parsing of selected valid inputs rather than specifying recovery for malformed CSV. Invalid byte sequences and binary fixtures are deferred.
 
 [Reference registry](../../sources/references.json). Unicode 15.0.0 is pinned for the CPython 3.12 reference check. [Official list of Unicode 15.0.0 components](https://www.unicode.org/versions/components-15.0.0.html).
+
+
+[v0.2.0 profiles](INTERNATIONAL.md).

@@ -9,3 +9,6 @@ Scope is defined by the operation registry. Observations are recorded separately
 No real personal data, credentials, executable malware or unbounded resource-exhaustion fixtures. Never execute strings as code. Future upstream datasets require permission, version and provenance review; sources without redistribution permission remain references. Third-party notices and terms are preserved in separate packages.
 
 Release gates: seed reproduction, validation, tests, five-format build, round-trip verification, comparative experiment, checksums and release notes. Failed checks block publication of the version. Corrections are tracked in Issues and CHANGELOG.
+
+
+v0.2.0 adds derived vectors: UTF and Base64 arithmetic does not call the codecs being tested. Node.js provides separate comparison. A SHA-256 digest protects all canonical v0.1.0 records. The browser catalog has a Linux CI smoke test.

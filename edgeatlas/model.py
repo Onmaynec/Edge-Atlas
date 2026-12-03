@@ -5,7 +5,8 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0"
+VERSION = (ROOT / "VERSION").read_text(encoding="ascii").strip()
+SCHEMA_VERSION = "0.2.0"
 
 
 def canonical(value):
@@ -18,7 +19,11 @@ def read_json(path):
 
 OPERATIONS = read_json(ROOT / "taxonomy" / "operations.json")
 REFERENCES = read_json(ROOT / "sources" / "references.json")
-SCHEMA = read_json(ROOT / "schemas" / "case.schema.json")
+SCHEMAS = {
+    "0.1.0": read_json(ROOT / "schemas" / "case-0.1.0.json"),
+    SCHEMA_VERSION: read_json(ROOT / "schemas" / "case.schema.json"),
+}
+DATASETS = read_json(ROOT / "sources" / "datasets.json")
 
 
 def fingerprint(case):
@@ -43,14 +48,15 @@ def load_cases(root=ROOT):
 
 def validate_cases(cases, execute=True):
     from .reference import evaluate
-    validator = Draft202012Validator(SCHEMA)
-    Draft202012Validator.check_schema(SCHEMA)
+    validators = {version: Draft202012Validator(schema) for version, schema in SCHEMAS.items()}
+    for schema in SCHEMAS.values():
+        Draft202012Validator.check_schema(schema)
     seen_ids, seen_hashes, seen_contracts = set(), set(), set()
     errors = []
     for case in cases:
         cid = case.get("id", "?") if isinstance(case, dict) else "?"
         try:
-            validator.validate(case)
+            validators[case["schema_version"]].validate(case)
             if cid in seen_ids:
                 raise ValueError("duplicate ID")
             seen_ids.add(cid)
@@ -64,6 +70,13 @@ def validate_cases(cases, execute=True):
                 raise ValueError("expectation/operation mismatch")
             if case["provenance"]["reference"] != op["reference"] or op["reference"] not in REFERENCES:
                 raise ValueError("missing reference")
+            provenance = case["provenance"]
+            if provenance["kind"] == "upstream":
+                source = DATASETS.get(provenance["dataset"])
+                if not source or not source.get("approved") or source.get("license") != case["license"]:
+                    raise ValueError("unapproved dataset or incompatible SPDX license")
+                if source.get("sha256") != provenance["source_sha256"] or not source.get("url") or not source.get("version"):
+                    raise ValueError("upstream source metadata mismatch")
             if any(not v.strip() for field in ("title", "description") for v in case[field].values()):
                 raise ValueError("empty translation")
             contract = canonical({"input": case["input"], "operation": case["operation"], "profile": expected["profile"]})

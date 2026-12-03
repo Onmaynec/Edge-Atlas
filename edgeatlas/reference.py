@@ -95,4 +95,7 @@ def evaluate(case):
     if operation == "csv.rows" and kind == "csv_text":
         result = list(csv.reader(io.StringIO(value, newline=""), strict=True))
         return typed("rows", result)
+    if operation.split(".")[0] in {"encoding", "name", "geo", "locale"}:
+        from .international import evaluate_international
+        return evaluate_international(operation, kind, value)
     raise ValueError(f"unsupported operation/input pair: {operation}/{kind}")

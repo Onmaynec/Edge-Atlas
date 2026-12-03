@@ -5,9 +5,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from edgeatlas.model import ROOT, OPERATIONS, VERSION, canonical, validate_cases
+from edgeatlas.model import ROOT, OPERATIONS, canonical, validate_cases
 from edgeatlas.reference import typed
 
+VERSION = "0.1.0"
 cases = []
 counters = collections.Counter()
 descriptions = {

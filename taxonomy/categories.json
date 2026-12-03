@@ -1,14 +1,74 @@
 [
-  {"id":"UNI","ru":"Текст и Unicode","en":"Text and Unicode","available":true},
-  {"id":"NUM","ru":"Числа","en":"Numbers","available":true},
-  {"id":"TIM","ru":"Даты и время","en":"Dates and time","available":true},
-  {"id":"NAM","ru":"Имена и фамилии","en":"Names","available":false},
-  {"id":"GEO","ru":"Адреса и география","en":"Addresses and geography","available":false},
-  {"id":"ENC","ru":"Кодировки","en":"Encodings","available":false},
-  {"id":"FS","ru":"Файлы и файловые системы","en":"Files and filesystems","available":false},
-  {"id":"FMT","ru":"Форматы данных","en":"Data formats","available":true},
-  {"id":"MED","ru":"Мультимедиа","en":"Media","available":false},
-  {"id":"DB","ru":"Базы данных и SQL","en":"Databases and SQL","available":false},
-  {"id":"NET","ru":"HTTP и сетевые протоколы","en":"HTTP and network protocols","available":false},
-  {"id":"LOC","ru":"Локализация","en":"Localization","available":false}
+  {
+    "id": "UNI",
+    "ru": "Текст и Unicode",
+    "en": "Text and Unicode",
+    "available": true
+  },
+  {
+    "id": "NUM",
+    "ru": "Числа",
+    "en": "Numbers",
+    "available": true
+  },
+  {
+    "id": "TIM",
+    "ru": "Даты и время",
+    "en": "Dates and time",
+    "available": true
+  },
+  {
+    "id": "NAM",
+    "ru": "Имена и фамилии",
+    "en": "Names",
+    "available": true
+  },
+  {
+    "id": "GEO",
+    "ru": "Адреса и география",
+    "en": "Addresses and geography",
+    "available": true
+  },
+  {
+    "id": "ENC",
+    "ru": "Кодировки",
+    "en": "Encodings",
+    "available": true
+  },
+  {
+    "id": "FS",
+    "ru": "Файлы и файловые системы",
+    "en": "Files and filesystems",
+    "available": false
+  },
+  {
+    "id": "FMT",
+    "ru": "Форматы данных",
+    "en": "Data formats",
+    "available": true
+  },
+  {
+    "id": "MED",
+    "ru": "Мультимедиа",
+    "en": "Media",
+    "available": false
+  },
+  {
+    "id": "DB",
+    "ru": "Базы данных и SQL",
+    "en": "Databases and SQL",
+    "available": false
+  },
+  {
+    "id": "NET",
+    "ru": "HTTP и сетевые протоколы",
+    "en": "HTTP and network protocols",
+    "available": false
+  },
+  {
+    "id": "LOC",
+    "ru": "Локализация",
+    "en": "Localization",
+    "available": true
+  }
 ]

@@ -4,7 +4,7 @@ title: "EdgeAtlas"
 type: dataset
 authors:
   - name: "EdgeAtlas contributors"
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-03
 repository-code: "https://github.com/Onmaynec/Edge-Atlas"
 license: CC0-1.0

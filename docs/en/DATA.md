@@ -1,4 +1,4 @@
-# Data contract 0.1.0
+# Data contract — v0.2.0
 
 Canonical source: UTF-8 JSONL in data/<category>/<shard>.jsonl. One record per line; exports are sorted by ID. Published IDs are never reassigned. See [case.schema.json](../../schemas/case.schema.json).
 
@@ -21,3 +21,6 @@ JSON and JSONL contain complete objects. CSV and Parquet contain flat index colu
 The manifest records versions, counts, source commit when supplied, sizes and SHA-256. SHA256SUMS covers the five exports, manifest and license. Verification round-trips the complete logical record in each format. Byte-for-byte SQLite/Parquet equality across tool versions is not promised.
 
 IDs are stable and never reused. Semantic corrections use a new revision or replacement ID. Changes before 1.0 are explicitly documented; previous release assets remain unchanged.
+
+
+Schema 0.2.0 adds types and provenance; prior records retain schema_version 0.1.0 and are validated using the [legacy schema](../../schemas/case-0.1.0.json). The manifest lists record_schema_versions. See [international profiles](INTERNATIONAL.md).

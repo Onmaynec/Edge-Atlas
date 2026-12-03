@@ -19,18 +19,19 @@ class CorpusTests(unittest.TestCase):
 
     def test_reference(self):
         self.assertEqual(validate_cases(self.cases),[])
-        self.assertEqual(len(self.cases),317)
-        self.assertEqual({c["category"] for c in self.cases},{"UNI","NUM","TIM","FMT"})
+        self.assertEqual(len(self.cases),1977)
+        self.assertEqual({c["category"] for c in self.cases},{"UNI","NUM","TIM","FMT","ENC","NAM","GEO","LOC"})
 
     def test_duplicate_id(self):
         errors=validate_cases([self.cases[0],copy.deepcopy(self.cases[0])])
         self.assertTrue(any("duplicate ID" in e for e in errors))
 
     def test_conflicting_contract(self):
-        case=copy.deepcopy(self.cases[0])
+        case=copy.deepcopy(next(c for c in self.cases if c["category"]=="FMT"))
+        original=copy.deepcopy(case)
         case["id"]="EA-FMT-999999"
         case["expectations"][0]["value"]["value"]=False
-        self.assertTrue(any("duplicate or conflicting" in e for e in validate_cases([self.cases[0],case])))
+        self.assertTrue(any("duplicate or conflicting" in e for e in validate_cases([original,case])))
 
     def test_fingerprint_ignores_title(self):
         case=copy.deepcopy(self.cases[0])
@@ -63,8 +64,11 @@ class CorpusTests(unittest.TestCase):
         self.assertTrue(any("ID/category mismatch" in e for e in validate_cases([case])))
 
     def test_version(self):
+        from edgeatlas import __version__
+        self.assertEqual(__version__,VERSION)
         self.assertEqual((ROOT/"VERSION").read_text().strip(),VERSION)
-        self.assertTrue(all(c["introduced_in"]==VERSION for c in self.cases))
+        self.assertEqual({c["introduced_in"] for c in self.cases},{"0.1.0",VERSION})
+        self.assertEqual(sum(c["schema_version"]=="0.1.0" for c in self.cases),317)
 
     def test_dates(self):
         self.assertTrue(valid_gregorian("2000-02-29"))
@@ -97,11 +101,11 @@ class ExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)
             manifest=build(path,"test")
-            self.assertEqual(manifest["verified_cases"],317)
+            self.assertEqual(manifest["verified_cases"],1977)
             self.assertEqual(len(manifest["files"]),5)
-            self.assertEqual(verify(path),317)
+            self.assertEqual(verify(path),1977)
             with closing(sqlite3.connect(path/"edgeatlas.sqlite")) as db:
-                self.assertEqual(db.execute("SELECT COUNT(*) FROM case_texts").fetchone()[0],634)
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM case_texts").fetchone()[0],3954)
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM categories").fetchone()[0],12)
             with (path/"edgeatlas.jsonl").open("a",encoding="utf-8") as file:
                 file.write("{}\n")
@@ -112,9 +116,9 @@ class ExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)
             build(path,"first")
-            self.assertEqual(verify(path),317)
+            self.assertEqual(verify(path),1977)
             build(path,"second")
-            self.assertEqual(verify(path),317)
+            self.assertEqual(verify(path),1977)
             (path/"edgeatlas.sqlite").unlink()
             self.assertFalse((path/"edgeatlas.sqlite").exists())
 

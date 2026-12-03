@@ -1,4 +1,4 @@
 [tool.edgeatlas]
-version = "0.1.0"
-schema = "0.1.0"
+version = "0.2.0"
+schema = "0.2.0"
 python = "3.12"

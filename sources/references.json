@@ -1,7 +1,38 @@
 {
-  "unicode-uax15":{"url":"https://www.unicode.org/reports/tr15/tr15-53.html","version":"Unicode 15.0.0 / UAX #15 rev. 53"},
-  "rfc8259":{"url":"https://www.rfc-editor.org/rfc/rfc8259","version":"RFC 8259 (2017)"},
-  "rfc3339":{"url":"https://www.rfc-editor.org/rfc/rfc3339","version":"RFC 3339 (2002), restricted profile"},
-  "rfc4180":{"url":"https://www.rfc-editor.org/rfc/rfc4180","version":"RFC 4180 (2005), restricted profile"},
-  "edgeatlas-profiles":{"url":"docs/en/PROFILES.md","version":"0.1.0"}
+  "unicode-uax15": {
+    "url": "https://www.unicode.org/reports/tr15/tr15-53.html",
+    "version": "Unicode 15.0.0 / UAX #15 rev. 53"
+  },
+  "rfc8259": {
+    "url": "https://www.rfc-editor.org/rfc/rfc8259",
+    "version": "RFC 8259 (2017)"
+  },
+  "rfc3339": {
+    "url": "https://www.rfc-editor.org/rfc/rfc3339",
+    "version": "RFC 3339 (2002), restricted profile"
+  },
+  "rfc4180": {
+    "url": "https://www.rfc-editor.org/rfc/rfc4180",
+    "version": "RFC 4180 (2005), restricted profile"
+  },
+  "edgeatlas-profiles": {
+    "url": "docs/en/PROFILES.md",
+    "version": "0.1.0"
+  },
+  "rfc3629": {
+    "url": "https://www.rfc-editor.org/rfc/rfc3629",
+    "version": "RFC 3629 (2003)"
+  },
+  "rfc4648": {
+    "url": "https://www.rfc-editor.org/rfc/rfc4648",
+    "version": "RFC 4648 (2006)"
+  },
+  "unicode-utf": {
+    "url": "https://unicode.org/faq/utf_bom.html",
+    "version": "Unicode UTF encoding forms"
+  },
+  "international-profiles": {
+    "url": "docs/en/INTERNATIONAL.md",
+    "version": "0.2.0"
+  }
 }

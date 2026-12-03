@@ -1,16 +1,200 @@
 {
-  "unicode.nfc":{"category":"UNI","scope":"normative","profile":"unicode-15.0.0","reference":"unicode-uax15"},
-  "unicode.nfd":{"category":"UNI","scope":"normative","profile":"unicode-15.0.0","reference":"unicode-uax15"},
-  "unicode.nfkc":{"category":"UNI","scope":"normative","profile":"unicode-15.0.0","reference":"unicode-uax15"},
-  "unicode.nfkd":{"category":"UNI","scope":"normative","profile":"unicode-15.0.0","reference":"unicode-uax15"},
-  "number.int64_fits":{"category":"NUM","scope":"policy","profile":"signed-int64","reference":"edgeatlas-profiles"},
-  "number.uint64_fits":{"category":"NUM","scope":"policy","profile":"unsigned-int64","reference":"edgeatlas-profiles"},
-  "number.safe_integer":{"category":"NUM","scope":"policy","profile":"binary64-safe-integer-range","reference":"rfc8259"},
-  "number.decimal_add":{"category":"NUM","scope":"policy","profile":"exact-decimal-add","reference":"edgeatlas-profiles"},
-  "date.gregorian":{"category":"TIM","scope":"policy","profile":"gregorian-yyyy-mm-dd","reference":"edgeatlas-profiles"},
-  "date.rfc3339_subset":{"category":"TIM","scope":"policy","profile":"rfc3339-upper-no-leap","reference":"rfc3339"},
-  "json.valid":{"category":"FMT","scope":"normative","profile":"rfc8259-json-text","reference":"rfc8259"},
-  "json.unique_keys":{"category":"FMT","scope":"policy","profile":"json-unique-object-names","reference":"rfc8259"},
-  "json.decode_string":{"category":"FMT","scope":"normative","profile":"rfc8259-json-string","reference":"rfc8259"},
-  "csv.rows":{"category":"FMT","scope":"policy","profile":"rfc4180-style-csv","reference":"rfc4180"}
+  "unicode.nfc": {
+    "category": "UNI",
+    "scope": "normative",
+    "profile": "unicode-15.0.0",
+    "reference": "unicode-uax15"
+  },
+  "unicode.nfd": {
+    "category": "UNI",
+    "scope": "normative",
+    "profile": "unicode-15.0.0",
+    "reference": "unicode-uax15"
+  },
+  "unicode.nfkc": {
+    "category": "UNI",
+    "scope": "normative",
+    "profile": "unicode-15.0.0",
+    "reference": "unicode-uax15"
+  },
+  "unicode.nfkd": {
+    "category": "UNI",
+    "scope": "normative",
+    "profile": "unicode-15.0.0",
+    "reference": "unicode-uax15"
+  },
+  "number.int64_fits": {
+    "category": "NUM",
+    "scope": "policy",
+    "profile": "signed-int64",
+    "reference": "edgeatlas-profiles"
+  },
+  "number.uint64_fits": {
+    "category": "NUM",
+    "scope": "policy",
+    "profile": "unsigned-int64",
+    "reference": "edgeatlas-profiles"
+  },
+  "number.safe_integer": {
+    "category": "NUM",
+    "scope": "policy",
+    "profile": "binary64-safe-integer-range",
+    "reference": "rfc8259"
+  },
+  "number.decimal_add": {
+    "category": "NUM",
+    "scope": "policy",
+    "profile": "exact-decimal-add",
+    "reference": "edgeatlas-profiles"
+  },
+  "date.gregorian": {
+    "category": "TIM",
+    "scope": "policy",
+    "profile": "gregorian-yyyy-mm-dd",
+    "reference": "edgeatlas-profiles"
+  },
+  "date.rfc3339_subset": {
+    "category": "TIM",
+    "scope": "policy",
+    "profile": "rfc3339-upper-no-leap",
+    "reference": "rfc3339"
+  },
+  "json.valid": {
+    "category": "FMT",
+    "scope": "normative",
+    "profile": "rfc8259-json-text",
+    "reference": "rfc8259"
+  },
+  "json.unique_keys": {
+    "category": "FMT",
+    "scope": "policy",
+    "profile": "json-unique-object-names",
+    "reference": "rfc8259"
+  },
+  "json.decode_string": {
+    "category": "FMT",
+    "scope": "normative",
+    "profile": "rfc8259-json-string",
+    "reference": "rfc8259"
+  },
+  "csv.rows": {
+    "category": "FMT",
+    "scope": "policy",
+    "profile": "rfc4180-style-csv",
+    "reference": "rfc4180"
+  },
+  "encoding.utf8_encode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "rfc3629-utf8-encode",
+    "reference": "rfc3629"
+  },
+  "encoding.utf8_decode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "rfc3629-utf8-strict",
+    "reference": "rfc3629"
+  },
+  "encoding.utf16le_encode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "utf16le-no-bom",
+    "reference": "unicode-utf"
+  },
+  "encoding.utf16be_encode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "utf16be-no-bom",
+    "reference": "unicode-utf"
+  },
+  "encoding.utf16le_decode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "utf16le-strict",
+    "reference": "unicode-utf"
+  },
+  "encoding.utf16be_decode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "utf16be-strict",
+    "reference": "unicode-utf"
+  },
+  "encoding.base64_encode": {
+    "category": "ENC",
+    "scope": "normative",
+    "profile": "rfc4648-base64-padded",
+    "reference": "rfc4648"
+  },
+  "encoding.base64_decode": {
+    "category": "ENC",
+    "scope": "policy",
+    "profile": "base64-canonical-strict",
+    "reference": "rfc4648"
+  },
+  "name.display_allowed": {
+    "category": "NAM",
+    "scope": "policy",
+    "profile": "display-name-transport-v1",
+    "reference": "international-profiles"
+  },
+  "name.display_nfc": {
+    "category": "NAM",
+    "scope": "policy",
+    "profile": "display-name-nfc-v1",
+    "reference": "international-profiles"
+  },
+  "geo.coordinates": {
+    "category": "GEO",
+    "scope": "policy",
+    "profile": "decimal-latlon-v1",
+    "reference": "international-profiles"
+  },
+  "geo.postal_us": {
+    "category": "GEO",
+    "scope": "policy",
+    "profile": "us-zip-syntax-v1",
+    "reference": "international-profiles"
+  },
+  "geo.postal_ca": {
+    "category": "GEO",
+    "scope": "policy",
+    "profile": "ca-postal-demo-v1",
+    "reference": "international-profiles"
+  },
+  "geo.postal_jp": {
+    "category": "GEO",
+    "scope": "policy",
+    "profile": "jp-postal-syntax-v1",
+    "reference": "international-profiles"
+  },
+  "locale.decimal_dot": {
+    "category": "LOC",
+    "scope": "policy",
+    "profile": "decimal-dot-ascii-v1",
+    "reference": "international-profiles"
+  },
+  "locale.decimal_comma": {
+    "category": "LOC",
+    "scope": "policy",
+    "profile": "decimal-comma-ascii-v1",
+    "reference": "international-profiles"
+  },
+  "locale.minor_units_0": {
+    "category": "LOC",
+    "scope": "policy",
+    "profile": "minor-units-scale-0",
+    "reference": "international-profiles"
+  },
+  "locale.minor_units_2": {
+    "category": "LOC",
+    "scope": "policy",
+    "profile": "minor-units-scale-2",
+    "reference": "international-profiles"
+  },
+  "locale.minor_units_3": {
+    "category": "LOC",
+    "scope": "policy",
+    "profile": "minor-units-scale-3",
+    "reference": "international-profiles"
+  }
 }

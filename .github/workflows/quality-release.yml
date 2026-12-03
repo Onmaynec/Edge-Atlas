@@ -47,10 +47,22 @@ jobs:
           node-version: "24"
       - run: python -m pip install -r requirements.txt
       - run: python scripts/generate_seed.py
+      - run: python scripts/generate_international.py
       - run: python -m edgeatlas validate
       - run: python -m unittest discover -s tests -v
       - run: python -m edgeatlas build --output dist --commit ${{ github.sha }}
       - run: python -m edgeatlas verify --output dist
+      - run: python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
+      - name: Catalog browser verification
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install playwright==1.62.0
+          if command -v google-chrome >/dev/null; then
+            python tests/catalog_browser.py --browser "$(command -v google-chrome)"
+          else
+            python -m playwright install --with-deps chromium --only-shell
+            python tests/catalog_browser.py
+          fi
       - run: python research/run_comparison.py --output dist/comparison.json
       - run: python -c "import json; r=json.load(open('dist/comparison.json',encoding='utf-8')); assert r['node_comparison']['mismatched']==0"
   release:
@@ -84,6 +96,13 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m edgeatlas build --output dist --commit ${{ github.sha }}
       - run: python -m edgeatlas verify --output dist
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - run: python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
+      - run: python research/run_comparison.py --output dist/comparison.json
+      - run: python -c "import json; r=json.load(open('dist/comparison.json',encoding='utf-8')); assert r['node_comparison']['mismatched']==0"
+      - run: cd dist && sha256sum edgeatlas-catalog.zip comparison.json > EXTRAS-SHA256SUMS
       - name: Publish immutable release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -102,6 +121,10 @@ jobs:
             echo "Release $tag already exists; not replacing assets."
             exit 0
           fi
-          gh release create "$tag" --target "$GITHUB_SHA" --title "EdgeAtlas $tag — Foundation" --notes-file CHANGELOG.md \
+          notes="releases/$tag.md"
+          test -f "$notes"
+          title="$(head -n 1 "$notes" | sed 's/^# //')"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$title" --notes-file "$notes" \
             dist/edgeatlas.json dist/edgeatlas.jsonl dist/edgeatlas.csv dist/edgeatlas.sqlite dist/edgeatlas.parquet \
-            dist/manifest.json dist/SHA256SUMS dist/LICENSE-CC0.txt
+            dist/manifest.json dist/SHA256SUMS dist/LICENSE-CC0.txt \
+            dist/edgeatlas-catalog.zip dist/comparison.json dist/EXTRAS-SHA256SUMS

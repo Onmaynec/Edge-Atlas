@@ -5,3 +5,6 @@ Single source of truth: JSONL shards in data/ and taxonomy/ and sources/ registr
 SQLite is a derived artifact, not an independently edited database. Release exports are not committed into Git history. GitHub Actions builds from a specific commit, verifies the artifacts and publishes a thematic release.
 
 Future versions add licensed sources, provenance packages, binary fixtures with SHA-256 and safe limits, a bilingual static GitHub Pages catalog and SDKs. Twelve categories, a stable 1.x contract and 100,000+ distinct verified cases are long-term goals; unverified variants are not counted.
+
+
+v0.2.0: scripts/generate_international.py reproduces the international corpus, edgeatlas/international.py evaluates new operations, and scripts/build_catalog.py builds the offline catalog and Pages package. Both record schema generations are retained.

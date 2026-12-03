@@ -1,0 +1,113 @@
+{
+  "dataset_version": "0.2.0",
+  "decimal_observation": {
+    "different_rendered_value": 16,
+    "tested": 30
+  },
+  "environment": {
+    "machine": "x86_64",
+    "node": "v24.22.3",
+    "node_icu": "78.3",
+    "node_unicode": "17.0",
+    "os": "Linux",
+    "python": "3.12.16",
+    "python_unicode": "15.0.0"
+  },
+  "full_results": "comparison.json in v0.2.0 release assets",
+  "method": "Explicit expectations; native Node operations on a supported subset. Decimal observations are descriptive, not conformance failures.",
+  "node_comparison": {
+    "by_operation": {
+      "encoding.base64_decode": {
+        "match": 348
+      },
+      "encoding.base64_encode": {
+        "match": 266
+      },
+      "encoding.utf16be_decode": {
+        "match": 101
+      },
+      "encoding.utf16be_encode": {
+        "match": 87
+      },
+      "encoding.utf16le_decode": {
+        "match": 101
+      },
+      "encoding.utf16le_encode": {
+        "match": 87
+      },
+      "encoding.utf8_decode": {
+        "match": 360
+      },
+      "encoding.utf8_encode": {
+        "match": 87
+      },
+      "json.decode_string": {
+        "match": 14
+      },
+      "json.valid": {
+        "match": 44
+      },
+      "name.display_nfc": {
+        "match": 16
+      },
+      "number.safe_integer": {
+        "match": 14
+      },
+      "unicode.nfc": {
+        "match": 27
+      },
+      "unicode.nfd": {
+        "match": 18
+      },
+      "unicode.nfkc": {
+        "match": 29
+      },
+      "unicode.nfkd": {
+        "match": 14
+      }
+    },
+    "matched": 1613,
+    "mismatched": 0,
+    "not_compared": 364,
+    "tested": 1613
+  },
+  "python_reference": {
+    "by_operation": {
+      "csv.rows": 16,
+      "date.gregorian": 40,
+      "date.rfc3339_subset": 34,
+      "encoding.base64_decode": 348,
+      "encoding.base64_encode": 266,
+      "encoding.utf16be_decode": 101,
+      "encoding.utf16be_encode": 87,
+      "encoding.utf16le_decode": 101,
+      "encoding.utf16le_encode": 87,
+      "encoding.utf8_decode": 360,
+      "encoding.utf8_encode": 87,
+      "geo.coordinates": 29,
+      "geo.postal_ca": 14,
+      "geo.postal_jp": 13,
+      "geo.postal_us": 15,
+      "json.decode_string": 14,
+      "json.unique_keys": 13,
+      "json.valid": 44,
+      "locale.decimal_comma": 32,
+      "locale.decimal_dot": 32,
+      "locale.minor_units_0": 5,
+      "locale.minor_units_2": 12,
+      "locale.minor_units_3": 8,
+      "name.display_allowed": 47,
+      "name.display_nfc": 16,
+      "number.decimal_add": 30,
+      "number.int64_fits": 12,
+      "number.safe_integer": 14,
+      "number.uint64_fits": 12,
+      "unicode.nfc": 27,
+      "unicode.nfd": 18,
+      "unicode.nfkc": 29,
+      "unicode.nfkd": 14
+    },
+    "matched": 1977,
+    "tested": 1977
+  }
+}

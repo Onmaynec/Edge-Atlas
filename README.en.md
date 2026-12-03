@@ -9,7 +9,7 @@
 
 EdgeAtlas is a versioned corpus of small, reproducible edge cases: unusual Unicode text, numeric boundaries, invalid dates, JSON syntax and CSV records. Each case records exact input, operation, expected result, applicability profile and provenance.
 
-## v0.1.0
+## v0.2.0
 
 | Category | Cases |
 |---|---:|
@@ -17,9 +17,15 @@ EdgeAtlas is a versioned corpus of small, reproducible edge cases: unusual Unico
 | Numbers | 68 |
 | Dates and time | 74 |
 | JSON and CSV | 87 |
-| **Total** | **317** |
+| Encodings | 1,437 |
+| Names | 63 |
+| Addresses and geography | 71 |
+| Localization | 89 |
+| **Total** | 1,977 |
 
-14 operations across the first four categories out of twelve planned. All cases are original and bilingual. Explicit expectations were checked against CPython 3.12 (Unicode 15.0.0). This is not an exhaustive conformance suite.
+33 operations across 8 of 12 categories. All 317 prior records remain unchanged; new cases include exhaustive single-byte UTF-8 and Base64 vectors, scalar boundaries and strict decoders. This is not an exhaustive conformance suite.
+
+[International profiles](docs/en/INTERNATIONAL.md) · [New experiment](research/INTERNATIONAL-COMPARISON.en.md) · [Local and GitHub Pages catalog](docs/en/CATALOG.md)
 
 ## Getting the data
 
@@ -44,15 +50,17 @@ Use CPython 3.12; Node.js 24 is needed for comparative research.
 ```bash
 python -m pip install -r requirements.txt
 python scripts/generate_seed.py
+python scripts/generate_international.py
 python -m edgeatlas validate
 python -m edgeatlas build --output dist
 python -m edgeatlas verify --output dist
+python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
 python -m unittest discover -s tests -v
 python research/run_comparison.py --output dist/comparison.json
 ```
 
-The v0.1 tools run from a repository checkout; the data does not require installing a Python package.
+The v0.2 tools run from a repository checkout; the data does not require installing a Python package.
 
 [Data contract](docs/en/DATA.md) · [Profiles](docs/en/PROFILES.md) · [Quality policy](docs/en/QUALITY.md) · [Roadmap](ROADMAP.en.md) · [Contributing](CONTRIBUTING.en.md)
 
-The original corpus is [CC0 1.0](LICENSES/CC0-1.0.txt); code and documentation are [MIT](LICENSE). This release does not redistribute upstream datasets. Referenced standards remain under their respective terms.
+The original corpus is [CC0 1.0](LICENSES/CC0-1.0.txt); code and documentation are [MIT](LICENSE). No upstream datasets are redistributed in v0.2.0. Referenced standards remain under their respective terms.

@@ -6,7 +6,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from .model import ROOT, VERSION, canonical, fingerprint, load_cases, read_json, validate_cases
+from .model import ROOT, VERSION, SCHEMA_VERSION, canonical, fingerprint, load_cases, read_json, validate_cases
 
 
 def sha256(path):
@@ -92,7 +92,8 @@ def build(output, commit=None):
     schema = pa.schema([(k,pa.int64() if k=="revision" else pa.string()) for k in rows[0]])
     pq.write_table(pa.Table.from_pylist(rows,schema=schema),names["parquet"],compression="zstd")
     manifest = {
-        "dataset_version": VERSION, "schema_version": VERSION, "source_commit": commit,
+        "dataset_version": VERSION, "schema_version": SCHEMA_VERSION, "source_commit": commit,
+        "record_schema_versions":dict(collections.Counter(c["schema_version"] for c in cases)),
         "verified_cases":len(cases), "categories":dict(collections.Counter(c["category"] for c in cases)),
         "operations":dict(collections.Counter(c["operation"] for c in cases)),
         "scope":dict(collections.Counter(c["expectations"][0]["scope"] for c in cases)),
@@ -118,7 +119,7 @@ def verify(output):
         path = output/artifact["name"]
         if path.stat().st_size!=artifact["bytes"] or sha256(path)!=artifact["sha256"]:
             raise ValueError(f"integrity mismatch: {path.name}")
-    if manifest["dataset_version"]!=VERSION or manifest["schema_version"]!=VERSION or manifest["license"]!="CC0-1.0":
+    if manifest["dataset_version"]!=VERSION or manifest["schema_version"]!=SCHEMA_VERSION or manifest["license"]!="CC0-1.0":
         raise ValueError("manifest version or license mismatch")
     if (output/"LICENSE-CC0.txt").read_bytes()!=(ROOT/"LICENSES/CC0-1.0.txt").read_bytes():
         raise ValueError("license text mismatch")
@@ -163,6 +164,8 @@ def verify(output):
                 raise ValueError(f"SQLite relation mismatch: {table_name}")
     if manifest["verified_cases"]!=len(original) or manifest["categories"]!=dict(collections.Counter(c["category"] for c in original)):
         raise ValueError("manifest count mismatch")
+    if manifest["record_schema_versions"]!=dict(collections.Counter(c["schema_version"] for c in original)):
+        raise ValueError("manifest record schema version mismatch")
     if manifest["operations"]!=dict(collections.Counter(c["operation"] for c in original)) or manifest["scope"]!=dict(collections.Counter(c["expectations"][0]["scope"] for c in original)):
         raise ValueError("manifest operation/scope mismatch")
     if manifest["case_ids_sha256"]!=hashlib.sha256("\n".join(c["id"] for c in original).encode("ascii")).hexdigest():
