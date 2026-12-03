@@ -50,6 +50,7 @@ jobs:
       - run: python scripts/generate_international.py
       - run: python scripts/generate_files_formats.py
       - run: python scripts/generate_database_protocols.py
+      - run: python scripts/generate_research.py
       - run: node --test integrations/node.test.mjs
       - run: python -m edgeatlas validate
       - run: python -m unittest discover -s tests -v
@@ -67,7 +68,7 @@ jobs:
             python tests/catalog_browser.py
           fi
       - run: npm ci --prefix research --ignore-scripts --no-audit --no-fund
-      - run: python research/run_comparison.py --output dist/comparison.json
+      - run: python research/run_comparison.py --output dist/comparison.json --coverage-output dist/coverage.json --require-match
       - run: python -c "import json; r=json.load(open('dist/comparison.json',encoding='utf-8')); assert r['node_comparison']['mismatched']==0 and r['postgresql_comparison']['mismatched']==0"
   release:
     name: Публикация / Publish
@@ -105,10 +106,10 @@ jobs:
           node-version: "24"
       - run: python scripts/build_catalog.py --archive dist/edgeatlas-catalog.zip
       - run: npm ci --prefix research --ignore-scripts --no-audit --no-fund
-      - run: python research/run_comparison.py --output dist/comparison.json
+      - run: python research/run_comparison.py --output dist/comparison.json --coverage-output dist/coverage.json --require-match
       - run: python -c "import json; r=json.load(open('dist/comparison.json',encoding='utf-8')); assert r['node_comparison']['mismatched']==0 and r['postgresql_comparison']['mismatched']==0"
       - run: cp taxonomy/operations.json sources/references.json dist/
-      - run: cd dist && sha256sum edgeatlas-catalog.zip comparison.json operations.json references.json > EXTRAS-SHA256SUMS
+      - run: cd dist && sha256sum edgeatlas-catalog.zip comparison.json coverage.json operations.json references.json > EXTRAS-SHA256SUMS
       - name: Publish immutable release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -133,4 +134,4 @@ jobs:
           gh release create "$tag" --target "$GITHUB_SHA" --title "$title" --notes-file "$notes" \
             dist/edgeatlas.json dist/edgeatlas.jsonl dist/edgeatlas.csv dist/edgeatlas.sqlite dist/edgeatlas.parquet \
             dist/manifest.json dist/SHA256SUMS dist/LICENSE-CC0.txt \
-            dist/edgeatlas-catalog.zip dist/comparison.json dist/operations.json dist/references.json dist/EXTRAS-SHA256SUMS
+            dist/edgeatlas-catalog.zip dist/comparison.json dist/coverage.json dist/operations.json dist/references.json dist/EXTRAS-SHA256SUMS

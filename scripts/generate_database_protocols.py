@@ -12,7 +12,7 @@ from edgeatlas.reference import typed
 
 VERSION="0.4.0"
 cases=[]
-old=[c for c in load_cases() if c["introduced_in"]!=VERSION]
+old=[c for c in load_cases() if c["introduced_in"] in {"0.1.0","0.2.0","0.3.0"}]
 base=collections.Counter(c["category"] for c in old)
 counts=collections.Counter()
 seen={canonical([c["operation"],c["input"]["kind"],c["input"]["value"]]) for c in old}

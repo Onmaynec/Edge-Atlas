@@ -14,3 +14,5 @@
 
 - [Базы данных и протоколы](DATABASE-PROTOCOLS.md)
 - [Интеграции](INTEGRATION.md)
+
+- [Research Edition](../../research/RESEARCH-EDITION.ru.md)

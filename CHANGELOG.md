@@ -1,5 +1,20 @@
 # Журнал изменений / Changelog
 
+## 0.5.0 — Research Edition
+
+- 12 791 запись, 3 279 новых контрастных векторов, все 9 512 прежних записей сохранены.
+- Unicode Hangul: композиция/декомпозиция; JSON: escape, вложенные и повторные ключи; URI: позиции символов и percent-escape; SQL: сравнение типов и трёхзначная логика.
+- Версионированный индекс coverage.json: точные ID, профили, нормативные ожидания и политики, сравнения и наблюдения.
+- 8 658 сравнений Node.js и 1 114 PostgreSQL/PGlite без несовпадений в локальном эксперименте.
+- Пять поколений схем, отдельная проверка SHA-256 корпуса v0.4.0.
+
+English:
+
+- 12,791 records, 3,279 new contrast vectors; all 9,512 prior records unchanged.
+- Hangul normalization, JSON escape and duplicate-key contrast, URI character-position contrast, SQL storage classes and three-valued logic.
+- Versioned coverage.json with per-profile outcomes and exact reference-only IDs; parser observations distinct from comparisons.
+- 8,658 Node.js and 1,114 PostgreSQL/PGlite comparisons with no mismatches in the local experiment.
+
 ## 0.4.0 — Database & Protocols
 
 - 9 512 записей, 79 операций, 12 категорий; 4 733 новых случая, все 4 779 прежних сохранены.

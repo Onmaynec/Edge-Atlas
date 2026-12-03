@@ -6,7 +6,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = (ROOT / "VERSION").read_text(encoding="ascii").strip()
-SCHEMA_VERSION = "0.4.0"
+SCHEMA_VERSION = "0.5.0"
 
 
 def canonical(value):
@@ -23,6 +23,7 @@ SCHEMAS = {
     "0.1.0": read_json(ROOT / "schemas" / "case-0.1.0.json"),
     "0.2.0": read_json(ROOT / "schemas" / "case-0.2.0.json"),
     "0.3.0": read_json(ROOT / "schemas" / "case-0.3.0.json"),
+    "0.4.0": read_json(ROOT / "schemas" / "case-0.4.0.json"),
     SCHEMA_VERSION: read_json(ROOT / "schemas" / "case.schema.json"),
 }
 DATASETS = read_json(ROOT / "sources" / "datasets.json")
@@ -84,7 +85,7 @@ def validate_cases(cases, execute=True):
                 raise ValueError("expectation/operation mismatch")
             if case["provenance"]["reference"] != op["reference"] or op["reference"] not in REFERENCES:
                 raise ValueError("missing reference")
-            if case["schema_version"] in {"0.3.0","0.4.0"}:
+            if case["schema_version"] in {"0.3.0","0.4.0","0.5.0"}:
                 facts = byte_facts(case)
                 if case.get("byte_facts",{}) != facts:
                     raise ValueError("binary length or SHA-256 mismatch")

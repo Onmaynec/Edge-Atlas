@@ -6,6 +6,7 @@ const cases = fs.readFileSync(process.argv[2], 'utf8').trimEnd().split('\n').map
 const rows = [];
 const decimalObservations = [];
 const uriObservations = [];
+const jsonObservations = [];
 function utf32(codec,direction,x) {
   const little=codec.endsWith('le');
   if(direction==='encode'){
@@ -102,6 +103,11 @@ for (const c of cases) {
     actual = Number.isSafeInteger(Number(x));
   } else if (c.operation === 'json.valid') {
     try { JSON.parse(x); actual = true; } catch { actual = false; }
+  } else if (c.operation === 'json.unique_keys') {
+    let accepted;
+    try { JSON.parse(x); accepted=true; } catch { accepted=false; }
+    jsonObservations.push({id:c.id,profile:c.expectations[0].value.value,node_json_parse:accepted});
+    continue;
   } else if (c.operation === 'json.decode_string') {
     actual = JSON.parse(x);
   } else if (c.operation === 'number.decimal_add') {
@@ -116,5 +122,5 @@ for (const c of cases) {
 }
 process.stdout.write(JSON.stringify({
   node:process.version, unicode:process.versions.unicode, icu:process.versions.icu,
-  results:rows, decimal_observations:decimalObservations, sqlite:sqliteVersion(), uri_observations:uriObservations
+  results:rows, decimal_observations:decimalObservations, sqlite:sqliteVersion(), uri_observations:uriObservations,json_observations:jsonObservations
 }));

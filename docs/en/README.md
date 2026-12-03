@@ -14,3 +14,5 @@
 
 - [Databases and protocols](DATABASE-PROTOCOLS.md)
 - [Integrations](INTEGRATION.md)
+
+- [Research Edition](../../research/RESEARCH-EDITION.en.md)

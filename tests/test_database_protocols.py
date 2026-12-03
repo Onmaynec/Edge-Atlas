@@ -10,7 +10,7 @@ from edgeatlas.database_protocols import sql_result,http_message,percent_decode,
 
 class DatabaseProtocolTests(unittest.TestCase):
     def test_legacy_digest(self):
-        old=sorted((c for c in load_cases() if c["introduced_in"]!="0.4.0"),key=lambda c:c["id"])
+        old=sorted((c for c in load_cases() if c["introduced_in"] in {"0.1.0","0.2.0","0.3.0"}),key=lambda c:c["id"])
         self.assertEqual(len(old),4779)
         digest=hashlib.sha256("".join(canonical(c)+"\n" for c in old).encode("ascii")).hexdigest()
         self.assertEqual(digest,(ROOT/"tests/v0.3.0-records.sha256").read_text().strip())

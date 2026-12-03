@@ -23,13 +23,13 @@ def build_catalog(output, archive=None):
     (output/"catalog-data.js").write_text("globalThis.EDGEATLAS_DATA = "+canonical(payload)+";\n",encoding="ascii",newline="\n")
     (output/".nojekyll").write_text("",encoding="ascii")
     (output/"schemas").mkdir(exist_ok=True)
-    for src,name in ((ROOT/"schemas/case-0.1.0.json","case-0.1.0.json"),(ROOT/"schemas/case-0.2.0.json","case-0.2.0.json"),(ROOT/"schemas/case-0.3.0.json","case-0.3.0.json"),(ROOT/"schemas/case.schema.json","case-0.4.0.json")):
+    for src,name in ((ROOT/"schemas/case-0.1.0.json","case-0.1.0.json"),(ROOT/"schemas/case-0.2.0.json","case-0.2.0.json"),(ROOT/"schemas/case-0.3.0.json","case-0.3.0.json"),(ROOT/"schemas/case-0.4.0.json","case-0.4.0.json"),(ROOT/"schemas/case.schema.json","case-0.5.0.json")):
         shutil.copyfile(src,output/"schemas"/name)
     if archive:
         archive = Path(archive)
         archive.parent.mkdir(parents=True,exist_ok=True)
         with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED) as z:
-            for name in (".nojekyll","index.html","style.css","catalog.js","catalog-data.js","logo.svg","schemas/case-0.1.0.json","schemas/case-0.2.0.json","schemas/case-0.3.0.json","schemas/case-0.4.0.json"):
+            for name in (".nojekyll","index.html","style.css","catalog.js","catalog-data.js","logo.svg","schemas/case-0.1.0.json","schemas/case-0.2.0.json","schemas/case-0.3.0.json","schemas/case-0.4.0.json","schemas/case-0.5.0.json"):
                 z.write(output/name,name)
     return len(cases)
 

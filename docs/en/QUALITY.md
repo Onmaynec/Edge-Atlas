@@ -16,3 +16,5 @@ v0.2.0 adds derived vectors: UTF and Base64 arithmetic does not call the codecs 
 In v0.3.0, the legacy digest covers all 1,977 earlier records; new expectations are supplied independently of the reference parser. Node.js separately checks UTF-32 and media profiles. Implementation observations are not universal normative expectations.
 
 v0.4.0: SHA-256 over all 4,779 earlier records, separate SQLite comparison in Node.js and common-subset PostgreSQL comparison in PGlite. SQL and network inputs are processed locally without executing arbitrary SQL or accessing external systems.
+
+From 0.5.0, the coverage index lists exact IDs without peer comparison; observations do not count as passing a comparison. The complete 0.4.0 canonical record digest is checked.
